@@ -3,39 +3,39 @@
   "min": 7,
   "actual": 7
  },
- "actualizado": "2026-12-02T05:11:50.547Z",
+ "actualizado": "2026-12-02T05:42:31.680Z",
  "juegos": [
   {
    "id": "sube-o-llora",
    "nombre": "Sube o Llora",
    "desc": "Escala 800 m mientras el chat te tira",
    "orden": 1,
-   "v": 38,
-   "h": "9443bc6dbbfb"
+   "v": 39,
+   "h": "7c5430e539a0"
   },
   {
    "id": "sobrevive-la-noche",
    "nombre": "Sobrevive la Noche",
    "desc": "Noche tras noche contra hordas de zombis",
    "orden": 2,
-   "v": 41,
-   "h": "080f000347f0"
+   "v": 42,
+   "h": "9276d81371f4"
   },
   {
    "id": "defiende-el-castillo",
    "nombre": "Defiende el Castillo",
    "desc": "Protege tu castillo con tu caballero",
    "orden": 3,
-   "v": 38,
-   "h": "65c83fceb4d4"
+   "v": 39,
+   "h": "712d5587b506"
   },
   {
    "id": "batalla-galactica",
    "nombre": "Batalla Galáctica",
    "desc": "Esquiva balas sector tras sector e invita a un segundo jugador con un enlace",
    "orden": 4,
-   "v": 43,
-   "h": "253d8141ba38"
+   "v": 44,
+   "h": "4c06efebadb4"
   },
   {
    "id": "invasion-espacial-3d",
@@ -51,8 +51,8 @@
    "nombre": "No Despiertes a la Abuela",
    "desc": "Junta tus cosas sin despertarla e invita hasta 2 jugadores con un enlace",
    "orden": 6,
-   "v": 13,
-   "h": "064156a46a6a",
+   "v": 14,
+   "h": "7591cbc7fec3",
    "nuevo": "2026-12-12"
   },
   {
@@ -60,8 +60,8 @@
    "nombre": "Tesoro Hundido",
    "desc": "Baja al fondo del mar por el cofre y regrésalo al bote antes de que se acabe el aire",
    "orden": 7,
-   "v": 8,
-   "h": "6517413cc543",
+   "v": 9,
+   "h": "34ff5b8806a8",
    "nuevo": "2026-12-12"
   },
   {
@@ -69,8 +69,8 @@
    "nombre": "Dulce Caos",
    "desc": "Derrota al Glotón con los dulces que te pide mientras el chat te ayuda o te sabotea",
    "orden": 8,
-   "v": 7,
-   "h": "04e45e1595f2",
+   "v": 8,
+   "h": "0d7412c0e12e",
    "nuevo": "2026-12-13"
   },
   {
@@ -78,8 +78,8 @@
    "nombre": "Eternidad 3:33",
    "desc": "Rompe los 5 sellos y vence al Relojero; invita hasta 2 jugadores con un enlace",
    "orden": 9,
-   "v": 5,
-   "h": "acb22c831f22",
+   "v": 6,
+   "h": "239dc3b4f48f",
    "nuevo": "2026-12-21"
   },
   {
@@ -87,8 +87,8 @@
    "nombre": "Torre Imposible",
    "desc": "Apila bloques hasta el espacio mientras el chat te ayuda o te sabotea",
    "orden": 10,
-   "v": 3,
-   "h": "c111654ecc45",
+   "v": 4,
+   "h": "d218505ab392",
    "nuevo": "2026-12-23"
   }
  ]
