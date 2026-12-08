@@ -3,7 +3,7 @@
   "min": 7,
   "actual": 8
  },
- "actualizado": "2026-12-08T01:24:01.710Z",
+ "actualizado": "2026-12-08T02:07:06.731Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -96,8 +96,8 @@
    "nombre": "Bajada Mortal",
    "desc": "Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda",
    "orden": 11,
-   "v": 1,
-   "h": "736e5c0e3d9c",
+   "v": 2,
+   "h": "bbcd154eb84f",
    "nuevo": "2027-01-07"
   }
  ]
