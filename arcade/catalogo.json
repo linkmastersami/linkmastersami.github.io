@@ -3,7 +3,7 @@
   "min": 7,
   "actual": 9
  },
- "actualizado": "2026-12-12T06:02:14.520Z",
+ "actualizado": "2026-12-12T07:12:52.044Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -96,8 +96,8 @@
    "nombre": "Ruta del Caos",
    "desc": "Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda",
    "orden": 11,
-   "v": 8,
-   "h": "d9bda7b6101b",
+   "v": 9,
+   "h": "a46e269d138f",
    "nuevo": "2027-01-07"
   },
   {
