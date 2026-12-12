@@ -3,7 +3,7 @@
   "min": 7,
   "actual": 9
  },
- "actualizado": "2026-12-12T04:10:47.669Z",
+ "actualizado": "2026-12-12T04:36:29.633Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -18,8 +18,8 @@
    "nombre": "Sobrevive la Noche",
    "desc": "Noche tras noche contra hordas de zombis",
    "orden": 2,
-   "v": 45,
-   "h": "487f244f88b1"
+   "v": 46,
+   "h": "7aa6ae81e109"
   },
   {
    "id": "defiende-el-castillo",
