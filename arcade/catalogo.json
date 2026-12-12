@@ -3,15 +3,15 @@
   "min": 7,
   "actual": 9
  },
- "actualizado": "2026-12-12T01:29:52.123Z",
+ "actualizado": "2026-12-12T04:10:47.669Z",
  "juegos": [
   {
    "id": "sube-o-llora",
    "nombre": "Sube o Llora",
    "desc": "Escala 800 m mientras el chat te tira",
    "orden": 1,
-   "v": 42,
-   "h": "55882096e1f9"
+   "v": 43,
+   "h": "62d2a3cf20f6"
   },
   {
    "id": "sobrevive-la-noche",
@@ -60,8 +60,8 @@
    "nombre": "Tesoro Hundido",
    "desc": "Baja al fondo del mar por el cofre y regrésalo al bote antes de que se acabe el aire",
    "orden": 7,
-   "v": 12,
-   "h": "f75cabdfa4aa",
+   "v": 13,
+   "h": "331a897d91e9",
    "nuevo": "2026-12-12"
   },
   {
