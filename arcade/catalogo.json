@@ -3,47 +3,47 @@
   "min": 7,
   "actual": 9
  },
- "actualizado": "2026-12-12T17:07:41.929Z",
+ "actualizado": "2026-12-12T18:20:21.310Z",
  "juegos": [
   {
    "id": "sube-o-llora",
    "nombre": "Sube o Llora",
    "desc": "Escala 800 m mientras el chat te tira",
    "orden": 1,
-   "v": 43,
-   "h": "62d2a3cf20f6"
+   "v": 44,
+   "h": "2bac10dd9139"
   },
   {
    "id": "sobrevive-la-noche",
    "nombre": "Sobrevive la Noche",
    "desc": "Noche tras noche contra hordas de zombis",
    "orden": 2,
-   "v": 46,
-   "h": "7aa6ae81e109"
+   "v": 47,
+   "h": "58b661348311"
   },
   {
    "id": "defiende-el-castillo",
    "nombre": "Defiende el Castillo",
    "desc": "Protege tu castillo con tu caballero",
    "orden": 3,
-   "v": 42,
-   "h": "67fefb775c98"
+   "v": 43,
+   "h": "1c244adaba5a"
   },
   {
    "id": "batalla-galactica",
    "nombre": "Batalla Galáctica",
    "desc": "Esquiva balas sector tras sector e invita a un segundo jugador con un enlace",
    "orden": 4,
-   "v": 47,
-   "h": "d6fc9b161728"
+   "v": 48,
+   "h": "de618e1b11bf"
   },
   {
    "id": "invasion-espacial-3d",
    "nombre": "Invasión Espacial 3D",
    "desc": "Salva la galaxia e invita a un segundo jugador con un enlace",
    "orden": 5,
-   "v": 14,
-   "h": "0c9c75015d4d",
+   "v": 15,
+   "h": "7e3a31afbae1",
    "nuevo": "2026-11-30"
   },
   {
@@ -51,8 +51,8 @@
    "nombre": "No Despiertes a la Abuela",
    "desc": "Junta tus cosas sin despertarla e invita hasta 2 jugadores con un enlace",
    "orden": 6,
-   "v": 17,
-   "h": "d3d88730b799",
+   "v": 18,
+   "h": "5e4944e675c0",
    "nuevo": "2026-12-12"
   },
   {
@@ -60,8 +60,8 @@
    "nombre": "Tesoro Hundido",
    "desc": "Baja al fondo del mar por el cofre y regrésalo al bote antes de que se acabe el aire",
    "orden": 7,
-   "v": 13,
-   "h": "331a897d91e9",
+   "v": 14,
+   "h": "951fe9c1a560",
    "nuevo": "2026-12-12"
   },
   {
@@ -69,8 +69,8 @@
    "nombre": "Dulce Caos",
    "desc": "Derrota al Glotón con los dulces que te pide mientras el chat te ayuda o te sabotea",
    "orden": 8,
-   "v": 11,
-   "h": "3808abc700b0",
+   "v": 12,
+   "h": "6c1770af68e8",
    "nuevo": "2026-12-13"
   },
   {
@@ -78,8 +78,8 @@
    "nombre": "Eternidad 3:33",
    "desc": "Rompe los 5 sellos y vence al Relojero; invita hasta 2 jugadores con un enlace",
    "orden": 9,
-   "v": 9,
-   "h": "c3a4c88a09ba",
+   "v": 10,
+   "h": "e5bcdba167ae",
    "nuevo": "2026-12-21"
   },
   {
@@ -87,8 +87,8 @@
    "nombre": "Torre Imposible",
    "desc": "Apila bloques hasta el espacio mientras el chat te ayuda o te sabotea",
    "orden": 10,
-   "v": 7,
-   "h": "1ebd119ceaa9",
+   "v": 8,
+   "h": "f2fee004e151",
    "nuevo": "2026-12-23"
   },
   {
@@ -96,8 +96,8 @@
    "nombre": "Ruta del Caos",
    "desc": "Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda",
    "orden": 11,
-   "v": 10,
-   "h": "a9ea57d44fed",
+   "v": 11,
+   "h": "bba42f82a49a",
    "nuevo": "2027-01-07"
   },
   {
@@ -105,8 +105,8 @@
    "nombre": "El Micro del Chat",
    "desc": "Maneja el micro, sube al chat de pasajeros y cóbrales el pasaje mientras te echan villanías",
    "orden": 12,
-   "v": 2,
-   "h": "e3ffe2fa7758",
+   "v": 3,
+   "h": "2f04f8ae19dd",
    "nuevo": "2027-01-11"
   }
  ]
