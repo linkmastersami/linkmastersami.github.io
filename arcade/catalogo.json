@@ -3,7 +3,7 @@
   "min": 7,
   "actual": 9
  },
- "actualizado": "2026-12-08T04:17:28.531Z",
+ "actualizado": "2026-12-12T00:28:05.297Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -99,6 +99,15 @@
    "v": 6,
    "h": "cb46e3c536b6",
    "nuevo": "2027-01-07"
+  },
+  {
+   "id": "el-micro-del-chat",
+   "nombre": "El Micro del Chat",
+   "desc": "Maneja el micro, sube al chat de pasajeros y cóbrales el pasaje mientras te echan villanías",
+   "orden": 12,
+   "v": 1,
+   "h": "ca5814ec7ed0",
+   "nuevo": "2027-01-11"
   }
  ]
 }
