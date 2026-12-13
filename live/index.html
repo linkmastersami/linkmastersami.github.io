@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Link Master Games · Juegos interactivos para tus lives de TikTok</title>
-<meta name="description" content="Tu chat juega contigo: regalos, likes, follows y comentarios cambian lo que pasa en el juego. 11 juegos para tus lives de TikTok. Prueba 7 días gratis.">
+<meta name="description" content="Tu chat juega contigo: regalos, likes, follows y comentarios cambian lo que pasa en el juego. 13 juegos para tus lives de TikTok. Prueba 7 días gratis.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Link Master Games · Tu live, ahora es un juego">
-<meta property="og:description" content="11 juegos interactivos para tus lives de TikTok. Tu chat manda villanos o héroes con sus regalos. Prueba 7 días gratis.">
+<meta property="og:description" content="13 juegos interactivos para tus lives de TikTok. Tu chat manda villanos o héroes con sus regalos. Prueba 7 días gratis.">
 <meta property="og:image" content="https://linkmastersami.github.io/live/og.jpg">
 <meta property="og:url" content="https://linkmastersami.github.io/live/">
 <meta name="twitter:card" content="summary_large_image">
@@ -88,6 +88,11 @@ h2{font-size:clamp(26px,5vw,38px);text-align:center;margin-bottom:10px}
 .game .t{position:relative;z-index:1;padding:12px}
 .game h3{font:800 16px/1.2 var(--f-b)}
 .game p{margin:4px 0 0;font-size:12.5px;line-height:1.35;color:#c9cbef}
+.game .vip{position:absolute;z-index:1;top:10px;right:10px;font:800 11px var(--f-b);background:var(--gold);color:#2a1d00;border-radius:999px;padding:3px 9px;box-shadow:0 0 16px #ffd44788}
+.game.pago{border-color:#ffd44799}
+.game.pago .new{top:38px;left:auto;right:10px}
+.plan li.no{color:var(--muted)}
+.plan li.no::before{content:"🔒 "}
 .game .new{position:absolute;z-index:1;top:10px;left:10px;font:800 11px var(--f-b);background:var(--pink);color:#fff;border-radius:999px;padding:3px 9px;box-shadow:0 0 16px #ff4fa388}
 /* pasos */
 .steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;counter-reset:p}
@@ -157,7 +162,7 @@ footer a{color:var(--muted)}
         <a class="btn free" data-dl href="#" target="_blank" rel="noopener">🎁 Descargar y probar 7 días gratis</a>
         <a class="btn ghost" href="#juegos">🕹️ Ver los juegos</a>
       </div>
-      <p class="note">Para PC con Windows · Sin tarjeta · Solo escribe tu usuario de TikTok</p>
+      <p class="note">Para PC con Windows · Sin tarjeta · Solo escribe tu usuario de TikTok<br>La prueba trae <span class="ng">11</span> de los <span class="nj">13</span> juegos. <span class="np">Ruta del Caos y Gatitos al Trapeador</span>: solo con el pase mensual.</p>
       <div class="pcnote" role="note">
         📱 ¿Estás en el celular? El programa se instala en tu <b>computadora</b>, desde donde haces tus lives.<br>
         <button class="btn ghost sm" id="copyLink" type="button">🔗 Copiar el enlace para abrirlo en tu PC</button>
@@ -195,8 +200,8 @@ footer a{color:var(--muted)}
 
   <section id="juegos">
     <div class="wrap reveal">
-      <h2><span id="nJuegos">11</span> juegos para elegir</h2>
-      <p class="sub">Todos incluidos en el pase. Cambia de juego cuando quieras para que cada live sea distinto.</p>
+      <h2><span id="nJuegos">13</span> juegos para elegir</h2>
+      <p class="sub">Todos incluidos en el pase mensual. La prueba gratis trae <span class="ng">11</span>: los marcados con <b style="color:var(--gold)">🔒 Solo con pase</b> no vienen en la prueba.</p>
       <div class="games" id="games"></div>
     </div>
   </section>
@@ -207,7 +212,7 @@ footer a{color:var(--muted)}
       <p class="sub">En unos minutos ya estás haciendo tu primer live interactivo.</p>
       <div class="steps">
         <div class="step"><h3>Descarga el programa</h3><p>Bájalo gratis en tu PC con Windows y ábrelo (abajo te explicamos cómo).</p></div>
-        <div class="step"><h3>Pide tu prueba de 7 días</h3><p>Toca <b>🎁 Prueba 7 días gratis</b> y escribe tu usuario de TikTok. Al instante tienes todos los juegos.</p></div>
+        <div class="step"><h3>Pide tu prueba de 7 días</h3><p>Toca <b>🎁 Prueba 7 días gratis</b> y escribe tu usuario de TikTok. Al instante tienes <span class="ng">11</span> juegos para probar (<span class="np">Ruta del Caos y Gatitos al Trapeador</span> solo vienen con el pase mensual).</p></div>
         <div class="step"><h3>Conéctalo a TikFinity</h3><p>Abre TikFinity, conecta tu cuenta y el juego empieza a recibir regalos, likes y comentarios.</p></div>
         <div class="step"><h3>¡Sal en vivo!</h3><p>Agrega la ventana del juego a TikTok LIVE Studio u OBS y deja que tu chat juegue contigo.</p></div>
       </div>
@@ -223,13 +228,13 @@ footer a{color:var(--muted)}
         <div class="plan">
           <h3>🎁 Prueba gratis</h3>
           <div class="price">$0 <small>· 7 días</small></div>
-          <ul><li>Todos los juegos</li><li>Sin tarjeta ni pago</li><li>Se activa al instante desde el programa</li><li>Una prueba por cuenta de TikTok</li></ul>
+          <ul><li><span class="ng">11</span> de los <span class="nj">13</span> juegos</li><li class="no">No incluye <span class="np">Ruta del Caos y Gatitos al Trapeador</span></li><li>Sin tarjeta ni pago</li><li>Se activa al instante desde el programa</li><li>Una prueba por cuenta de TikTok</li></ul>
           <a class="btn free" data-dl href="#" target="_blank" rel="noopener">Descargar y probar</a>
         </div>
         <div class="plan hot">
           <h3>📅 Pase mensual</h3>
           <div class="price">$150 <small>MXN · 30 días</small></div>
-          <ul><li>Los <span class="nj">11</span> juegos y todos los que salgan</li><li>Actualizaciones incluidas</li><li>Hasta 2 computadoras</li><li>Pago con PayPal o tarjeta</li><li>Tu clave llega por correo en menos de 24 h</li></ul>
+          <ul><li>Los <span class="nj">13</span> juegos, con <span class="np">Ruta del Caos y Gatitos al Trapeador</span></li><li>Todos los juegos nuevos que salgan</li><li>Actualizaciones incluidas</li><li>Hasta 2 computadoras</li><li>Pago con PayPal o tarjeta</li><li>Tu clave llega por correo en menos de 24 h</li></ul>
           <a class="btn buy" data-buy href="#" target="_blank" rel="noopener">🛒 Comprar pase mensual</a>
         </div>
       </div>
@@ -245,7 +250,7 @@ footer a{color:var(--muted)}
         <details open>
           <summary>1. Descargar desde Google Drive</summary>
           <div class="in"><ol>
-            <li>Toca <a data-dl href="#" target="_blank" rel="noopener">Descargar</a>. Se abre Google Drive con el archivo <b>LinkMasterGames-v9.zip</b>.</li>
+            <li>Toca <a data-dl href="#" target="_blank" rel="noopener">Descargar</a>. Se abre Google Drive con el archivo <b>LinkMasterGames</b> (es un .zip).</li>
             <li>Pica el botón de descargar (la flechita ⬇ arriba a la derecha).</li>
             <li>Drive avisa que <i>no puede analizar el archivo en busca de virus</i> porque es grande: pica <b>Descargar de todos modos</b>.</li>
           </ol></div>
@@ -253,7 +258,7 @@ footer a{color:var(--muted)}
         <details>
           <summary>2. Descomprimir y abrir</summary>
           <div class="in"><ol>
-            <li>Ve a tu carpeta de <b>Descargas</b>, da clic derecho en <b>LinkMasterGames-v9.zip</b> y elige <b>Extraer todo…</b></li>
+            <li>Ve a tu carpeta de <b>Descargas</b>, da clic derecho en <b>LinkMasterGames</b> (es un .zip) y elige <b>Extraer todo…</b></li>
             <li>Abre la carpeta que se creó y da doble clic en <b>LinkMasterGames.exe</b>.</li>
             <li>Tip: muévelo a tu Escritorio para tenerlo a la mano. Tarda unos segundos en abrir la primera vez.</li>
           </ol></div>
@@ -271,7 +276,7 @@ footer a{color:var(--muted)}
           <div class="in"><ol>
             <li>En la pantalla de inicio del programa toca <b>🎁 Prueba 7 días gratis</b>.</li>
             <li>Escribe tu usuario de TikTok (ej. <b>@tuusuario</b>) y pica <b>EMPEZAR MI PRUEBA</b>.</li>
-            <li>¡Listo! Entras al menú con todos los juegos. Arriba verás cuántos días te quedan.</li>
+            <li>¡Listo! Entras al menú con <span class="ng">11</span> juegos para probar. <span class="np">Ruta del Caos y Gatitos al Trapeador</span> se abren al comprar el pase mensual. Arriba verás cuántos días te quedan.</li>
           </ol></div>
         </details>
         <details>
@@ -292,6 +297,7 @@ footer a{color:var(--muted)}
       <div class="install" style="margin-top:22px">
         <details><summary>¿Funciona en celular?</summary><div class="in">El programa es para la computadora con Windows desde donde haces tu live (con TikTok LIVE Studio u OBS). Tus seguidores sí pueden jugar contigo desde su celular en los juegos con invitados.</div></details>
         <details><summary>¿Qué necesito para usarlo?</summary><div class="in"><ul><li>Una PC o laptop con Windows 10 u 11.</li><li>TikFinity (gratis) conectado a tu cuenta de TikTok.</li><li>Una cuenta de TikTok que pueda hacer LIVE.</li></ul></div></details>
+        <details><summary>¿La prueba gratis trae todos los juegos?</summary><div class="in">No todos. La prueba trae <span class="ng">11</span> de los <span class="nj">13</span> juegos durante 7 días. <span class="np">Ruta del Caos y Gatitos al Trapeador</span> solo vienen con el pase mensual; en la prueba están bloqueados. Al comprar tu pase se abren con la misma cuenta.</div></details>
         <details><summary>¿La prueba gratis me cobra algo después?</summary><div class="in">No. No pide tarjeta ni datos de pago. Cuando terminan los 7 días los juegos se bloquean; si quieres seguir, compras el pase mensual.</div></details>
         <details><summary>¿Cómo pago y cuándo recibo mi clave?</summary><div class="in">Con PayPal o tarjeta desde el botón <b>Comprar pase mensual</b>. Escribe tu usuario de TikTok al pagar. Tu clave te llega por correo en menos de 24 horas. Si ya usaste la prueba, tu programa sigue funcionando con la misma cuenta.</div></details>
         <details><summary>¿Puedo usarlo en dos computadoras?</summary><div class="in">Sí, el pase mensual funciona en hasta 2 computadoras. La prueba gratis es para 1.</div></details>
@@ -352,13 +358,17 @@ $('#playVid').onclick = () => {
 function toast(t){ const d=document.createElement('div'); d.className='toast'; d.textContent=t; document.body.appendChild(d); setTimeout(()=>d.remove(),2600); }
 
 // juegos: se leen del catálogo en línea (así aparecen solos los juegos nuevos); si falla, esta lista
-const BASE = [['sube-o-llora','Sube o Llora','Escala 800 m mientras el chat te tira'],['sobrevive-la-noche','Sobrevive la Noche','Noche tras noche contra hordas de zombis'],['defiende-el-castillo','Defiende el Castillo','Protege tu castillo con tu caballero'],['batalla-galactica','Batalla Galáctica','Esquiva balas sector tras sector e invita a un segundo jugador con un enlace'],['invasion-espacial-3d','Invasión Espacial 3D','Salva la galaxia e invita a un segundo jugador con un enlace'],['no-despiertes-a-la-abuela','No Despiertes a la Abuela','Junta tus cosas sin despertarla e invita hasta 2 jugadores con un enlace'],['tesoro-hundido','Tesoro Hundido','Baja al fondo del mar por el cofre y regrésalo al bote antes de que se acabe el aire'],['dulce-caos','Dulce Caos','Derrota al Glotón con los dulces que te pide mientras el chat te ayuda o te sabotea'],['eternidad-333','Eternidad 3:33','Rompe los 5 sellos y vence al Relojero; invita hasta 2 jugadores con un enlace'],['torre-imposible','Torre Imposible','Apila bloques hasta el espacio mientras el chat te ayuda o te sabotea'],['bajada-mortal','Ruta del Caos','Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda']].map(([id,nombre,desc],i)=>({id,nombre,desc,orden:i+1}));
+const BASE = [['sube-o-llora','Sube o Llora','Escala 800 m mientras el chat te tira'],['sobrevive-la-noche','Sobrevive la Noche','Noche tras noche contra hordas de zombis'],['defiende-el-castillo','Defiende el Castillo','Protege tu castillo con tu caballero'],['batalla-galactica','Batalla Galáctica','Esquiva balas sector tras sector e invita a un segundo jugador con un enlace'],['invasion-espacial-3d','Invasión Espacial 3D','Salva la galaxia e invita a un segundo jugador con un enlace'],['no-despiertes-a-la-abuela','No Despiertes a la Abuela','Junta tus cosas sin despertarla e invita hasta 2 jugadores con un enlace'],['tesoro-hundido','Tesoro Hundido','Baja al fondo del mar por el cofre y regrésalo al bote antes de que se acabe el aire'],['dulce-caos','Dulce Caos','Derrota al Glotón con los dulces que te pide mientras el chat te ayuda o te sabotea'],['eternidad-333','Eternidad 3:33','Rompe los 5 sellos y vence al Relojero; invita hasta 2 jugadores con un enlace'],['torre-imposible','Torre Imposible','Apila bloques hasta el espacio mientras el chat te ayuda o te sabotea'],['bajada-mortal','Ruta del Caos','Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda',1],['el-micro-del-chat','El Micro del Chat','Maneja el micro, sube al chat de pasajeros y cóbrales el pasaje mientras te echan villanías'],['gatitos-al-trapeador','Gatitos al Trapeador','Limpia un súper gigante mientras el chat te ensucia el piso o te manda gatitos a trapear',1]].map(([id,nombre,desc,pago],i)=>({id,nombre,desc,pago:!!pago,orden:i+1}));
 const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;' }[c]));
 function paint(list, withImg){
   list = list.slice().sort((a,b)=>(a.orden||99)-(b.orden||99));
   const now = Date.now();
-  $('#games').innerHTML = list.map(g => `<article class="game">${withImg?`<img src="../arcade/img/${esc(g.id)}.v${esc(g.v)}.jpg" alt="" loading="lazy">`:''}${g.nuevo&&Date.parse(g.nuevo)>now?'<span class="new">NUEVO</span>':''}<div class="t"><h3>${esc(g.nombre)}</h3><p>${esc(g.desc)}</p></div></article>`).join('');
+  $('#games').innerHTML = list.map(g => `<article class="game${g.pago?' pago':''}">${withImg?`<img src="../arcade/img/${esc(g.id)}.v${esc(g.v)}.jpg" alt="" loading="lazy">`:''}${g.nuevo&&Date.parse(g.nuevo)>now?'<span class="new">NUEVO</span>':''}${g.pago?'<span class="vip">🔒 Solo con pase</span>':''}<div class="t"><h3>${esc(g.nombre)}</h3><p>${esc(g.desc)}</p></div></article>`).join('');
   $('#nJuegos').textContent = list.length; document.querySelectorAll('.nj').forEach(e => e.textContent = list.length);
+  // juegos con "pago" en el catálogo: no vienen en la prueba gratis
+  const solo = list.filter(g => g.pago).map(g => g.nombre);
+  document.querySelectorAll('.ng').forEach(e => e.textContent = list.length - solo.length);
+  if (solo.length) document.querySelectorAll('.np').forEach(e => e.textContent = solo.length > 1 ? solo.slice(0, -1).join(', ') + ' y ' + solo.at(-1) : solo[0]);
 }
 paint(BASE, false);
 fetch('../arcade/catalogo.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => { if (c && Array.isArray(c.juegos) && c.juegos.length) paint(c.juegos, true); }).catch(() => {});
