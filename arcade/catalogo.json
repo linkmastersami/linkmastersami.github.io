@@ -1,7 +1,12 @@
 {
  "lanzador": {
-  "min": 7,
-  "actual": 10
+  "min": 11,
+  "actual": 11,
+  "exe": {
+   "v": 11,
+   "sha256": "ea58734b4d6ff79bf0c39ecf9e0dae778a7a4df8ea1d2a12c45936af6c6490e7",
+   "size": 142649431
+  }
  },
  "actualizado": "2026-12-13T04:59:37.843Z",
  "juegos": [
