@@ -1,11 +1,11 @@
 {
  "lanzador": {
-  "min": 12,
-  "actual": 12,
+  "min": 13,
+  "actual": 13,
   "exe": {
-   "v": 12,
-   "sha256": "d9b93fc0d289159cf6e3cc704d9f323680c1b0657ac11fc951ff1a9a4e36fd8c",
-   "size": 143064365
+   "v": 13,
+   "sha256": "e7bbbd3f92e416308d2915ff2a48988b5051a6c8891cfa1aa8e61871701f4b0d",
+   "size": 142760479
   }
  },
  "actualizado": "2026-12-13T04:59:37.843Z",
