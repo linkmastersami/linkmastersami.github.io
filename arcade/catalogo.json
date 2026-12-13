@@ -1,14 +1,14 @@
 {
  "lanzador": {
-  "min": 13,
-  "actual": 13,
+  "min": 14,
+  "actual": 14,
   "exe": {
-   "v": 13,
-   "sha256": "e7bbbd3f92e416308d2915ff2a48988b5051a6c8891cfa1aa8e61871701f4b0d",
-   "size": 142760479
+   "v": 14,
+   "sha256": "eaf230663cfb8c2d980044e9708ee81cab95cf27182968494d7ec9c152176e7d",
+   "size": 143200778
   }
  },
- "actualizado": "2026-12-13T14:28:26.936Z",
+ "actualizado": "2026-12-13T14:55:17.000Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -16,7 +16,8 @@
    "desc": "Escala 800 m mientras el chat te tira",
    "orden": 1,
    "v": 48,
-   "h": "ce0827d1d533"
+   "h": "ce0827d1d533",
+   "t": 15680689
   },
   {
    "id": "sobrevive-la-noche",
@@ -24,7 +25,8 @@
    "desc": "Noche tras noche contra hordas de zombis",
    "orden": 2,
    "v": 51,
-   "h": "a86e17612e59"
+   "h": "a86e17612e59",
+   "t": 15738286
   },
   {
    "id": "defiende-el-castillo",
@@ -32,7 +34,8 @@
    "desc": "Protege tu castillo con tu caballero",
    "orden": 3,
    "v": 47,
-   "h": "00947cdfabfd"
+   "h": "00947cdfabfd",
+   "t": 2468700
   },
   {
    "id": "batalla-galactica",
@@ -40,7 +43,8 @@
    "desc": "Esquiva balas sector tras sector e invita a un segundo jugador con un enlace",
    "orden": 4,
    "v": 52,
-   "h": "7387ac2dd052"
+   "h": "7387ac2dd052",
+   "t": 2252884
   },
   {
    "id": "invasion-espacial-3d",
@@ -49,7 +53,8 @@
    "orden": 5,
    "v": 19,
    "h": "2c4c7c3df800",
-   "nuevo": "2026-11-30"
+   "nuevo": "2026-11-30",
+   "t": 2359615
   },
   {
    "id": "no-despiertes-a-la-abuela",
@@ -58,7 +63,8 @@
    "orden": 6,
    "v": 22,
    "h": "9c981a63798e",
-   "nuevo": "2026-12-12"
+   "nuevo": "2026-12-12",
+   "t": 4155518
   },
   {
    "id": "tesoro-hundido",
@@ -67,7 +73,8 @@
    "orden": 7,
    "v": 18,
    "h": "42932fca2d41",
-   "nuevo": "2026-12-12"
+   "nuevo": "2026-12-12",
+   "t": 5752335
   },
   {
    "id": "dulce-caos",
@@ -76,7 +83,8 @@
    "orden": 8,
    "v": 16,
    "h": "d64e04143214",
-   "nuevo": "2026-12-13"
+   "nuevo": "2026-12-13",
+   "t": 2217166
   },
   {
    "id": "eternidad-333",
@@ -85,7 +93,8 @@
    "orden": 9,
    "v": 14,
    "h": "4c6a3e3795ef",
-   "nuevo": "2026-12-21"
+   "nuevo": "2026-12-21",
+   "t": 4086005
   },
   {
    "id": "torre-imposible",
@@ -94,7 +103,8 @@
    "orden": 10,
    "v": 12,
    "h": "54bd03c90412",
-   "nuevo": "2026-12-23"
+   "nuevo": "2026-12-23",
+   "t": 2840151
   },
   {
    "id": "bajada-mortal",
@@ -104,7 +114,8 @@
    "v": 15,
    "h": "7f58fc08be89",
    "nuevo": "2027-01-07",
-   "pago": true
+   "pago": true,
+   "t": 21130846
   },
   {
    "id": "el-micro-del-chat",
@@ -113,7 +124,8 @@
    "orden": 12,
    "v": 7,
    "h": "50a93fb7d202",
-   "nuevo": "2027-01-11"
+   "nuevo": "2027-01-11",
+   "t": 29662510
   },
   {
    "id": "gatitos-al-trapeador",
@@ -123,7 +135,8 @@
    "v": 7,
    "h": "38b2129a78db",
    "nuevo": "2027-01-12",
-   "pago": true
+   "pago": true,
+   "t": 9734154
   }
  ]
 }
