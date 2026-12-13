@@ -8,135 +8,135 @@
    "size": 143200778
   }
  },
- "actualizado": "2026-12-13T14:55:17.000Z",
+ "actualizado": "2026-12-13T16:09:35.891Z",
  "juegos": [
   {
    "id": "sube-o-llora",
    "nombre": "Sube o Llora",
    "desc": "Escala 800 m mientras el chat te tira",
    "orden": 1,
-   "v": 48,
-   "h": "ce0827d1d533",
-   "t": 15680689
+   "v": 49,
+   "h": "077530d70ab5",
+   "t": 14804895
   },
   {
    "id": "sobrevive-la-noche",
    "nombre": "Sobrevive la Noche",
    "desc": "Noche tras noche contra hordas de zombis",
    "orden": 2,
-   "v": 51,
-   "h": "a86e17612e59",
-   "t": 15738286
+   "v": 52,
+   "h": "7887de00cadb",
+   "t": 15726867
   },
   {
    "id": "defiende-el-castillo",
    "nombre": "Defiende el Castillo",
    "desc": "Protege tu castillo con tu caballero",
    "orden": 3,
-   "v": 47,
-   "h": "00947cdfabfd",
-   "t": 2468700
+   "v": 48,
+   "h": "9cbdb198e60b",
+   "t": 2447619
   },
   {
    "id": "batalla-galactica",
    "nombre": "Batalla Galáctica",
    "desc": "Esquiva balas sector tras sector e invita a un segundo jugador con un enlace",
    "orden": 4,
-   "v": 52,
-   "h": "7387ac2dd052",
-   "t": 2252884
+   "v": 53,
+   "h": "e1fd33386912",
+   "t": 2306595
   },
   {
    "id": "invasion-espacial-3d",
    "nombre": "Invasión Espacial 3D",
    "desc": "Salva la galaxia e invita a un segundo jugador con un enlace",
    "orden": 5,
-   "v": 19,
-   "h": "2c4c7c3df800",
-   "nuevo": "2026-11-30",
-   "t": 2359615
+   "v": 20,
+   "h": "8fa3aa379d26",
+   "t": 2351515,
+   "nuevo": "2026-11-30"
   },
   {
    "id": "no-despiertes-a-la-abuela",
    "nombre": "No Despiertes a la Abuela",
    "desc": "Junta tus cosas sin despertarla e invita hasta 2 jugadores con un enlace",
    "orden": 6,
-   "v": 22,
-   "h": "9c981a63798e",
-   "nuevo": "2026-12-12",
-   "t": 4155518
+   "v": 23,
+   "h": "5b53a1b15d83",
+   "t": 4267010,
+   "nuevo": "2026-12-12"
   },
   {
    "id": "tesoro-hundido",
    "nombre": "Tesoro Hundido",
    "desc": "Baja al fondo del mar por el cofre y regrésalo al bote antes de que se acabe el aire",
    "orden": 7,
-   "v": 18,
-   "h": "42932fca2d41",
-   "nuevo": "2026-12-12",
-   "t": 5752335
+   "v": 19,
+   "h": "7af5699fc22a",
+   "t": 4848953,
+   "nuevo": "2026-12-12"
   },
   {
    "id": "dulce-caos",
    "nombre": "Dulce Caos",
    "desc": "Derrota al Glotón con los dulces que te pide mientras el chat te ayuda o te sabotea",
    "orden": 8,
-   "v": 16,
-   "h": "d64e04143214",
-   "nuevo": "2026-12-13",
-   "t": 2217166
+   "v": 17,
+   "h": "ad35f7e40363",
+   "t": 2227809,
+   "nuevo": "2026-12-13"
   },
   {
    "id": "eternidad-333",
    "nombre": "Eternidad 3:33",
    "desc": "Rompe los 5 sellos y vence al Relojero; invita hasta 2 jugadores con un enlace",
    "orden": 9,
-   "v": 14,
-   "h": "4c6a3e3795ef",
-   "nuevo": "2026-12-21",
-   "t": 4086005
+   "v": 15,
+   "h": "b3a2fa166b28",
+   "t": 4224763,
+   "nuevo": "2026-12-21"
   },
   {
    "id": "torre-imposible",
    "nombre": "Torre Imposible",
    "desc": "Apila bloques hasta el espacio mientras el chat te ayuda o te sabotea",
    "orden": 10,
-   "v": 12,
-   "h": "54bd03c90412",
-   "nuevo": "2026-12-23",
-   "t": 2840151
+   "v": 13,
+   "h": "00a37cfa3cd4",
+   "t": 2870624,
+   "nuevo": "2026-12-23"
   },
   {
    "id": "bajada-mortal",
    "nombre": "Ruta del Caos",
    "desc": "Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda",
    "orden": 11,
-   "v": 15,
-   "h": "7f58fc08be89",
+   "v": 16,
+   "h": "77fbde289f1b",
+   "t": 20239115,
    "nuevo": "2027-01-07",
-   "pago": true,
-   "t": 21130846
+   "pago": true
   },
   {
    "id": "el-micro-del-chat",
    "nombre": "El Micro del Chat",
    "desc": "Maneja el micro, sube al chat de pasajeros y cóbrales el pasaje mientras te echan villanías",
    "orden": 12,
-   "v": 7,
-   "h": "50a93fb7d202",
-   "nuevo": "2027-01-11",
-   "t": 29662510
+   "v": 8,
+   "h": "a91f303617f2",
+   "t": 29656224,
+   "nuevo": "2027-01-11"
   },
   {
    "id": "gatitos-al-trapeador",
    "nombre": "Gatitos al Trapeador",
    "desc": "Limpia un súper gigante mientras el chat te ensucia el piso o te manda gatitos a trapear",
    "orden": 13,
-   "v": 7,
-   "h": "38b2129a78db",
+   "v": 8,
+   "h": "3601db1c5034",
+   "t": 9793413,
    "nuevo": "2027-01-12",
-   "pago": true,
-   "t": 9734154
+   "pago": true
   }
  ]
 }
