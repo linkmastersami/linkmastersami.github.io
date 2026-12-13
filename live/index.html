@@ -134,6 +134,21 @@ footer a{color:var(--muted)}
 .reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s ease}
 .reveal.on{opacity:1;transform:none}
 .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--help);color:#06231a;font-weight:800;border-radius:12px;padding:10px 16px;z-index:20;box-shadow:0 10px 30px #000a}
+/* PAGO AUTOMATICO */
+.pgver{background:none;border:0;color:var(--cyan);font:700 14px var(--f-b);text-decoration:underline;cursor:pointer;padding:6px}
+.pg{position:fixed;inset:0;z-index:90;display:grid;place-items:center;padding:14px;background:#04030acc;overflow:auto}
+.pg[hidden],.pg [hidden]{display:none!important}
+.pgbox{position:relative;width:min(460px,100%);background:linear-gradient(180deg,var(--panel2),var(--panel));border:1px solid #ffd44799;border-radius:20px;padding:24px 22px;display:grid;gap:14px;animation:pgin .3s cubic-bezier(.2,1.4,.4,1)}
+@keyframes pgin{from{transform:translateY(24px) scale(.95);opacity:0}}
+.pgbox h2{font-size:22px;padding-right:38px} .pgbox p{margin:0;color:#d6d8f7;font-size:15px;line-height:1.45}
+.pgx{position:absolute;top:14px;right:14px;width:40px;height:40px;border-radius:50%;border:1px solid #ffffff33;background:#ffffff10;color:#fff;font-size:18px;cursor:pointer}
+.pgbox label{font-weight:700;font-size:15px} .pgbox input{width:100%;box-sizing:border-box;margin-top:6px;padding:14px;border-radius:12px;border:2px solid var(--line);background:#07060f;color:#fff;font:700 18px var(--f-b)}
+.pgbox input:focus{outline:0;border-color:var(--cyan)}
+.pgu{font:800 26px var(--f-b);color:var(--gold);text-align:center;overflow-wrap:anywhere}
+.pgk{font:800 clamp(21px,6.6vw,30px) ui-monospace,Consolas,monospace;letter-spacing:1px;text-align:center;color:var(--help);background:#07060f;border:2px dashed var(--help);border-radius:14px;padding:16px 8px;user-select:all}
+.btn.mp{background:#009ee3;color:#fff;box-shadow:0 6px 0 #0071a3,0 0 30px #009ee355} .btn:disabled{opacity:.65;cursor:wait}
+.pgerr{color:#ffb3c2!important;font-weight:700} .pgmini{font-size:13px!important;color:var(--muted)!important} .pgmini a,.pglink{color:var(--cyan)} .pglink{background:none;border:0;font:700 14px var(--f-b);text-decoration:underline;cursor:pointer;padding:6px}
+.pgspin{width:44px;height:44px;margin:6px auto;border-radius:50%;border:5px solid #ffffff22;border-top-color:var(--gold);animation:pgs 1s linear infinite} @keyframes pgs{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -234,8 +249,9 @@ footer a{color:var(--muted)}
         <div class="plan hot">
           <h3>📅 Pase mensual</h3>
           <div class="price">$150 <small>MXN · 30 días</small></div>
-          <ul><li>Los <span class="nj">13</span> juegos, con <span class="np">Ruta del Caos y Gatitos al Trapeador</span></li><li>Todos los juegos nuevos que salgan</li><li>Actualizaciones incluidas</li><li>Hasta 2 computadoras</li><li>Pago con PayPal o tarjeta</li><li>Tu clave llega por correo en menos de 24 h</li></ul>
+          <ul><li>Los <span class="nj">13</span> juegos, con <span class="np">Ruta del Caos y Gatitos al Trapeador</span></li><li>Todos los juegos nuevos que salgan</li><li>Actualizaciones incluidas</li><li>Hasta 2 computadoras</li><li class="pgpago">Pago con PayPal o tarjeta</li><li class="pgclave">Tu clave llega por correo en menos de 24 h</li></ul>
           <a class="btn buy" data-buy href="#" target="_blank" rel="noopener">🛒 Comprar pase mensual</a>
+          <button class="pgver" id="pgVer" type="button" hidden>🔑 Ver mi clave o revisar mi pago</button>
         </div>
       </div>
       <p class="note" style="text-align:center">¿Ya usaste tu prueba? Al pagar, escribe tu usuario de TikTok y tu programa sigue funcionando con la misma cuenta.</p>
@@ -300,7 +316,7 @@ footer a{color:var(--muted)}
         <details><summary>¿Qué necesito para usarlo?</summary><div class="in"><ul><li>Una PC o laptop con Windows 10 u 11.</li><li>TikFinity (gratis) conectado a tu cuenta de TikTok.</li><li>Una cuenta de TikTok que pueda hacer LIVE.</li></ul></div></details>
         <details><summary>¿La prueba gratis trae todos los juegos?</summary><div class="in">No todos. La prueba trae <span class="ng">11</span> de los <span class="nj">13</span> juegos durante 7 días. <span class="np">Ruta del Caos y Gatitos al Trapeador</span> solo vienen con el pase mensual; en la prueba están bloqueados. Al comprar tu pase se abren con la misma cuenta.</div></details>
         <details><summary>¿La prueba gratis me cobra algo después?</summary><div class="in">No. No pide tarjeta ni datos de pago. Cuando terminan los 7 días los juegos se bloquean; si quieres seguir, compras el pase mensual.</div></details>
-        <details><summary>¿Cómo pago y cuándo recibo mi clave?</summary><div class="in">Con PayPal o tarjeta desde el botón <b>Comprar pase mensual</b>. Escribe tu usuario de TikTok al pagar. Tu clave te llega por correo en menos de 24 horas. Si ya usaste la prueba, tu programa sigue funcionando con la misma cuenta.</div></details>
+        <details><summary>¿Cómo pago y cuándo recibo mi clave?</summary><div class="in pgfaq">Con PayPal o tarjeta desde el botón <b>Comprar pase mensual</b>. Escribe tu usuario de TikTok al pagar. Tu clave te llega por correo en menos de 24 horas. Si ya usaste la prueba, tu programa sigue funcionando con la misma cuenta.</div></details>
         <details><summary>¿Puedo usarlo en dos computadoras?</summary><div class="in">Sí, el pase mensual funciona en hasta 2 computadoras. La prueba gratis es para 1.</div></details>
         <details><summary>¿Necesito internet?</summary><div class="in">Sí, para verificar tu licencia y recibir los regalos de tu live. Si se va el internet un rato, el programa sigue funcionando con tus juegos guardados.</div></details>
         <details><summary>¿Los juegos nuevos cuestan aparte?</summary><div class="in">No. Con el pase mensual tienes todos los juegos, y cada juego nuevo llega solo a tu programa.</div></details>
@@ -321,6 +337,31 @@ footer a{color:var(--muted)}
   </section>
 </main>
 
+<div class="pg" id="pg" hidden role="dialog" aria-modal="true" aria-labelledby="pgT"><div class="pgbox">
+  <button class="pgx" id="pgX" type="button" aria-label="Cerrar">✕</button>
+  <h2 id="pgT">Pase mensual</h2>
+  <form id="pg1" style="display:grid;gap:14px">
+    <p><b>$150 MXN · 30 días.</b> Pagas y tu acceso se activa en ese momento.</p>
+    <label>Tu usuario de TikTok<input id="pgU" name="usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="@tuusuario" required></label>
+    <p class="pgerr" id="pgE1" role="alert" hidden></p>
+    <button class="btn buy" id="pgGo" type="submit">Continuar</button>
+  </form>
+  <div id="pg2" style="display:grid;gap:12px" hidden>
+    <p style="text-align:center">La licencia será para:</p><div class="pgu" id="pgWho"></div><p id="pgInfo" style="text-align:center"></p>
+    <p class="pgerr" id="pgE2" role="alert" hidden></p>
+    <button class="btn mp" id="pgPay" type="button">Pagar $150 con Mercado Pago</button>
+    <p class="pgmini" style="text-align:center">Tarjeta, saldo de Mercado Pago, transferencia u OXXO. Se abre la página de Mercado Pago y al terminar regresas aquí.</p>
+    <button class="pglink" id="pgBack" type="button">Ese no es mi usuario: cambiarlo</button>
+    <p class="pgmini" style="text-align:center">¿Prefieres PayPal o estás fuera de México? <a id="pgOld" target="_blank" rel="noopener">Paga con PayPal</a> y te mandamos el acceso por correo en menos de 24 horas.</p>
+  </div>
+  <div id="pg3" style="display:grid;gap:14px;text-align:center" hidden aria-live="polite">
+    <div class="pgspin" id="pgSpin"></div><p id="pgMsg"></p><div class="pgk" id="pgKey" hidden></div>
+    <button class="btn free" id="pgCopy" type="button" hidden>📋 Copiar mi clave</button>
+    <p class="pgmini" id="pgTip" hidden></p>
+    <button class="btn buy" id="pgRetry" type="button" hidden>🔄 Revisar mi pago</button>
+    <button class="pglink" id="pgOtra" type="button" hidden>Pagar de nuevo</button>
+  </div>
+</div></div>
 <footer>
   <div class="wrap">
     <p>© <span id="yr"></span> Link Master Games · Hecho en México 🇲🇽</p>
@@ -373,6 +414,58 @@ function paint(list, withImg){
 }
 paint(BASE, false);
 fetch('../arcade/catalogo.json?t=' + Date.now(), { cache: 'no-store' }).then(r => r.ok ? r.json() : null).then(c => { if (c && Array.isArray(c.juegos) && c.juegos.length) paint(c.juegos, true); }).catch(() => {});
+
+// ===== PAGO AUTOMATICO: cobra con Mercado Pago y muestra la clave (funcion "pago" en Supabase) =====
+(function(){
+  const PG_URL = 'https://unprmjtvxyxyzbblynmd.supabase.co/functions/v1/pago', K = 'lmg-pagos';
+  let cfg = null, user = '', busy = false;
+  const qs = new URLSearchParams(location.search), prueba = qs.has('prueba-pago'), vuelta = qs.get('external_reference') || '';
+  const api = async (b) => { const c = new AbortController(), t = setTimeout(() => c.abort(), 40000);
+    try { const r = await fetch(PG_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(b), signal: c.signal }); return await r.json(); }
+    catch (e) { return { ok: false, reintentar: true, msg: 'No hay conexión con el servidor. Revisa tu internet e intenta de nuevo.' }; } finally { clearTimeout(t); } };
+  // compras empezadas en este navegador (la mas nueva primero): sirven para ver la clave al regresar
+  const lee = () => { try { return JSON.parse(localStorage.getItem(K)) || []; } catch (e) { return []; } };
+  const guarda = o => { try { localStorage.setItem(K, JSON.stringify([o, ...lee().filter(x => x.orden !== o.orden)].slice(0, 8))); return true; } catch (e) { return false; } };
+  const verBtn = () => { $('#pgVer').hidden = !(cfg && lee().length); };
+  const paso = n => [1,2,3].forEach(i => $('#pg' + i).hidden = i !== n);
+  const err = (n, m) => { const e = $('#pgE' + n); e.textContent = m || ''; e.hidden = !m; };
+  const fecha = v => new Date(v).toLocaleDateString('es-MX', { day: 'numeric', month: 'long', year: 'numeric' });
+  const titulo = t => $('#pgT').textContent = t + (cfg && cfg.modo !== 'live' ? ' (PRUEBA)' : '');
+  function abre(){ $('#pg').hidden = false; document.body.style.overflow = 'hidden'; }
+  function cierra(){ if (busy) return; $('#pg').hidden = true; document.body.style.overflow = ''; }
+  function espera(m){ paso(3); $('#pgSpin').hidden = false; $('#pgMsg').textContent = m; ['#pgKey','#pgCopy','#pgTip','#pgRetry','#pgOtra'].forEach(s => $(s).hidden = true); }
+  function fin(r){ espera(''); $('#pgSpin').hidden = true;
+    if (!r.ok) { $('#pgMsg').textContent = (r.pendiente ? '⏳ ' : '⚠️ ') + r.msg; $('#pgRetry').hidden = false; $('#pgOtra').hidden = !r.sinPagar; $('#pgTip').hidden = false;
+      $('#pgTip').textContent = (r.sinPagar ? 'Si ya te cobraron, no pagues otra vez: espera un minuto y toca Revisar mi pago. ' : '') + 'Si necesitas ayuda, escríbenos a ' + CORREO + ' con tu usuario de TikTok.'; return; }
+    titulo('¡Listo! 🎉'); $('#pgTip').hidden = false;
+    if (r.clave) { $('#pgMsg').textContent = 'Tu pase está activo hasta el ' + fecha(r.vence) + '. Abre el programa y entra con @' + r.usuario + ' y esta clave:';
+      $('#pgKey').textContent = r.clave; $('#pgKey').hidden = $('#pgCopy').hidden = false;
+      $('#pgTip').textContent = 'Guárdala o tómale foto. También puedes volver a verla aquí, desde este mismo navegador.'; }
+    else { $('#pgMsg').textContent = 'Le sumamos 30 días a @' + r.usuario + '. Tu pase está activo hasta el ' + fecha(r.vence) + '.';
+      $('#pgTip').textContent = 'Sigues con la misma clave de siempre. Si el programa está abierto, ciérralo y vuelve a abrirlo. ¿Olvidaste tu clave? Escríbenos a ' + CORREO + '.'; } }
+  async function revisa(ref, pago){ if (busy) return; abre(); titulo('Mi pago'); const L = lee(), M = ref ? L.filter(p => p.orden === ref) : L; let r = null; busy = true; espera('Confirmando tu pago… no cierres esta página.');
+    if (!M.length) r = { ok: false, msg: ref ? 'Si ya pagaste, tu acceso está activo, pero esta compra se empezó en otro navegador. Abre esta página en aquel navegador para ver tu clave.' : 'No hay compras guardadas en este navegador.' };
+    for (const p of M) { const x = await api({ accion: 'cobrar', orden: p.orden, token: p.token, pago: ref ? pago : '' }); if (!r || x.ok || x.pendiente || x.reintentar) r = x; if (x.ok || x.pendiente || x.reintentar) break; }
+    busy = false; fin(r); }
+  function compra(){ titulo('Pase mensual'); paso(1); err(1); abre(); $('#pgU').focus(); }
+  $('#pg1').onsubmit = async e => { e.preventDefault(); const b = $('#pgGo'); if (b.disabled) return; err(1); b.disabled = true; b.textContent = 'Revisando…';
+    const r = await api({ accion: 'revisar', usuario: $('#pgU').value }); b.disabled = false; b.textContent = 'Continuar'; if (!r.ok) { err(1, r.msg); return; }
+    user = r.usuario; $('#pgWho').textContent = '@' + user; $('#pgInfo').textContent = r.existe ? 'Esta cuenta ya tiene licencia: se le suman 30 días y sigue con su misma clave.' : 'Es una cuenta nueva: tu clave sale aquí al terminar de pagar.'; err(2); paso(2); };
+  $('#pgPay').onclick = async () => { const b = $('#pgPay'), t = b.textContent; if (b.disabled) return; err(2); b.disabled = busy = true; b.textContent = 'Abriendo Mercado Pago…';
+    const token = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join(''), r = await api({ accion: 'crear', usuario: user, token });
+    b.disabled = busy = false; b.textContent = t; if (!r.ok) { err(2, r.reintentar ? 'No se pudo abrir Mercado Pago. Intenta de nuevo.' : r.msg); return; }
+    if (!guarda({ orden: r.orden, token, usuario: user })) { err(2, 'Tu navegador no deja guardar datos y no podríamos mostrarte la clave. Abre la página en una ventana normal (no de incógnito).'); return; }
+    location.href = r.url; };
+  $('#pgBack').onclick = () => { paso(1); $('#pgU').focus(); };
+  $('#pgX').onclick = cierra; addEventListener('keydown', e => { if (e.key === 'Escape' && !$('#pg').hidden) cierra(); });
+  $('#pgRetry').onclick = $('#pgVer').onclick = () => revisa(); $('#pgOtra').onclick = compra; $('#pgOld').href = PAGO;
+  $('#pgCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#pgKey').textContent); toast('✅ Clave copiada'); } catch (e) { toast('Mantén presionada la clave para copiarla'); } };
+  api({ accion: 'config' }).then(c => { if (!c.ok || !c.activo || (c.modo !== 'live' && !prueba)) return; cfg = c; verBtn();
+    document.querySelectorAll('.pgclave').forEach(e => e.textContent = 'Tu clave al instante, aquí mismo al pagar'); document.querySelectorAll('.pgpago').forEach(e => e.textContent = 'Pago con Mercado Pago, tarjeta, OXXO o PayPal');
+    document.querySelectorAll('.pgfaq').forEach(e => e.innerHTML = 'Con Mercado Pago (tarjeta, saldo, transferencia u OXXO) desde el botón <b>Comprar pase mensual</b>. Escribe tu usuario de TikTok y, al confirmarse el pago, tu clave sale en la pantalla. Con PayPal te llega por correo en menos de 24 horas. Si ya usaste la prueba o ya tienes licencia, se suman 30 días a la misma cuenta.');
+    document.querySelectorAll('[data-buy]').forEach(a => a.onclick = e => { e.preventDefault(); compra(); });
+    if (vuelta) { const pago = qs.get('payment_id') || ''; history.replaceState(null, '', location.pathname + (prueba ? '?prueba-pago=1' : '')); revisa(vuelta, pago); } });
+})();
 
 // aparecen al bajar
 const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } }), { threshold: .12 });
