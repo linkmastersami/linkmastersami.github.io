@@ -146,7 +146,8 @@ footer a{color:var(--muted)}
 .pgbox input:focus{outline:0;border-color:var(--cyan)}
 .pgu{font:800 26px var(--f-b);color:var(--gold);text-align:center;overflow-wrap:anywhere}
 .pgk{font:800 clamp(21px,6.6vw,30px) ui-monospace,Consolas,monospace;letter-spacing:1px;text-align:center;color:var(--help);background:#07060f;border:2px dashed var(--help);border-radius:14px;padding:16px 8px;user-select:all}
-.btn.mp{background:#009ee3;color:#fff;box-shadow:0 6px 0 #0071a3,0 0 30px #009ee355} .btn:disabled{opacity:.65;cursor:wait}
+.btn.mp{background:#009ee3;color:#fff;box-shadow:0 6px 0 #0071a3,0 0 30px #009ee355} .btn.pp{background:#ffc439;color:#111d4a;box-shadow:0 6px 0 #c08f1c} .btn:disabled{opacity:.65;cursor:wait}
+.pgop{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:16px;background:#07060f88;text-align:center} .pgop .btn{width:100%;box-sizing:border-box;font-size:16px;padding:14px 10px} .pgop b.t{color:#fff;font-size:15px} .pgop.si{border-color:#009ee3}
 .pgerr{color:#ffb3c2!important;font-weight:700} .pgmini{font-size:13px!important;color:var(--muted)!important} .pgmini a,.pglink{color:var(--cyan)} .pglink{background:none;border:0;font:700 14px var(--f-b);text-decoration:underline;cursor:pointer;padding:6px}
 .pgspin{width:44px;height:44px;margin:6px auto;border-radius:50%;border:5px solid #ffffff22;border-top-color:var(--gold);animation:pgs 1s linear infinite} @keyframes pgs{to{transform:rotate(360deg)}}
 </style>
@@ -341,7 +342,7 @@ footer a{color:var(--muted)}
   <button class="pgx" id="pgX" type="button" aria-label="Cerrar">✕</button>
   <h2 id="pgT">Pase mensual</h2>
   <form id="pg1" style="display:grid;gap:14px">
-    <p><b>$150 MXN · 30 días.</b> Tu acceso se activa solo al confirmarse el pago.</p>
+    <p><b>$150 MXN · 30 días.</b> Puedes pagar con Mercado Pago o con PayPal.</p>
     <label>Tu usuario de TikTok<input id="pgU" name="usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="@tuusuario" required></label>
     <p class="pgerr" id="pgE1" role="alert" hidden></p>
     <button class="btn buy" id="pgGo" type="submit">Continuar</button>
@@ -349,10 +350,13 @@ footer a{color:var(--muted)}
   <div id="pg2" style="display:grid;gap:12px" hidden>
     <p style="text-align:center">La licencia será para:</p><div class="pgu" id="pgWho"></div><p id="pgInfo" style="text-align:center"></p>
     <p class="pgerr" id="pgE2" role="alert" hidden></p>
-    <button class="btn mp" id="pgPay" type="button">Pagar $150 con Mercado Pago</button>
-    <p class="pgmini" style="text-align:center">Con tarjeta, tu acceso se activa casi siempre al instante. En 7-Eleven y otras tiendas tarda menos de 1 hora, y en OXXO <b>de 1 a 2 días hábiles</b>. Se abre la página de Mercado Pago y al terminar regresas aquí.</p>
+    <div class="pgop si"><b class="t">⚡ Acceso automático</b>
+      <button class="btn mp" id="pgPay" type="button">Pagar con Mercado Pago</button>
+      <p class="pgmini">Con tarjeta es casi siempre al instante. En 7-Eleven y otras tiendas, menos de 1 hora; en OXXO, <b>de 1 a 2 días hábiles</b>. Al terminar regresas aquí.</p></div>
+    <div class="pgop"><b class="t">✉️ Acceso por correo</b>
+      <a class="btn pp" id="pgOld" target="_blank" rel="noopener">Pagar con PayPal</a>
+      <p class="pgmini">Te lo mandamos en menos de 24 horas. En PayPal escribe otra vez tu usuario: <b id="pgWho2"></b></p></div>
     <button class="pglink" id="pgBack" type="button">Ese no es mi usuario: cambiarlo</button>
-    <p class="pgmini" style="text-align:center">¿Prefieres PayPal o estás fuera de México? <a id="pgOld" target="_blank" rel="noopener">Paga con PayPal</a> y te mandamos el acceso por correo en menos de 24 horas.</p>
   </div>
   <div id="pg3" style="display:grid;gap:14px;text-align:center" hidden aria-live="polite">
     <div class="pgspin" id="pgSpin"></div><p id="pgMsg"></p><div class="pgk" id="pgKey" hidden></div>
@@ -450,7 +454,7 @@ fetch('../arcade/catalogo.json?t=' + Date.now(), { cache: 'no-store' }).then(r =
   function compra(){ titulo('Pase mensual'); paso(1); err(1); abre(); $('#pgU').focus(); }
   $('#pg1').onsubmit = async e => { e.preventDefault(); const b = $('#pgGo'); if (b.disabled) return; err(1); b.disabled = true; b.textContent = 'Revisando…';
     const r = await api({ accion: 'revisar', usuario: $('#pgU').value }); b.disabled = false; b.textContent = 'Continuar'; if (!r.ok) { err(1, r.msg); return; }
-    user = r.usuario; $('#pgWho').textContent = '@' + user; $('#pgInfo').textContent = r.existe ? 'Esta cuenta ya tiene licencia: se le suman 30 días y sigue con su misma clave.' : 'Es una cuenta nueva: tu clave sale aquí al terminar de pagar.'; err(2); paso(2); };
+    user = r.usuario; $('#pgWho').textContent = $('#pgWho2').textContent = '@' + user; $('#pgInfo').textContent = r.existe ? 'Ya tiene licencia: se le suman 30 días y sigue con su misma clave.' : 'Es una cuenta nueva: te damos tu clave al pagar.'; err(2); paso(2); };
   $('#pgPay').onclick = async () => { const b = $('#pgPay'), t = b.textContent; if (b.disabled) return; err(2); b.disabled = busy = true; b.textContent = 'Abriendo Mercado Pago…';
     const token = [...crypto.getRandomValues(new Uint8Array(32))].map(x => x.toString(16).padStart(2, '0')).join(''), r = await api({ accion: 'crear', usuario: user, token });
     b.disabled = busy = false; b.textContent = t; if (!r.ok) { err(2, r.reintentar ? 'No se pudo abrir Mercado Pago. Intenta de nuevo.' : r.msg); return; }
