@@ -1,9 +1,9 @@
 {
  "lanzador": {
   "min": 7,
-  "actual": 9
+  "actual": 10
  },
- "actualizado": "2026-12-13T04:41:21.518Z",
+ "actualizado": "2026-12-13T04:59:37.843Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -98,7 +98,8 @@
    "orden": 11,
    "v": 12,
    "h": "1160e37df0e7",
-   "nuevo": "2027-01-07"
+   "nuevo": "2027-01-07",
+   "pago": true
   },
   {
    "id": "el-micro-del-chat",
@@ -116,7 +117,8 @@
    "orden": 13,
    "v": 4,
    "h": "e5fb0dc2c591",
-   "nuevo": "2027-01-12"
+   "nuevo": "2027-01-12",
+   "pago": true
   }
  ]
 }
