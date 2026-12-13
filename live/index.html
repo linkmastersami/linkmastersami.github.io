@@ -341,7 +341,7 @@ footer a{color:var(--muted)}
   <button class="pgx" id="pgX" type="button" aria-label="Cerrar">✕</button>
   <h2 id="pgT">Pase mensual</h2>
   <form id="pg1" style="display:grid;gap:14px">
-    <p><b>$150 MXN · 30 días.</b> Pagas y tu acceso se activa en ese momento.</p>
+    <p><b>$150 MXN · 30 días.</b> Tu acceso se activa solo al confirmarse el pago.</p>
     <label>Tu usuario de TikTok<input id="pgU" name="usuario" autocomplete="off" autocapitalize="none" spellcheck="false" maxlength="40" placeholder="@tuusuario" required></label>
     <p class="pgerr" id="pgE1" role="alert" hidden></p>
     <button class="btn buy" id="pgGo" type="submit">Continuar</button>
@@ -350,7 +350,7 @@ footer a{color:var(--muted)}
     <p style="text-align:center">La licencia será para:</p><div class="pgu" id="pgWho"></div><p id="pgInfo" style="text-align:center"></p>
     <p class="pgerr" id="pgE2" role="alert" hidden></p>
     <button class="btn mp" id="pgPay" type="button">Pagar $150 con Mercado Pago</button>
-    <p class="pgmini" style="text-align:center">Tarjeta, saldo de Mercado Pago, transferencia u OXXO. Se abre la página de Mercado Pago y al terminar regresas aquí.</p>
+    <p class="pgmini" style="text-align:center">Con tarjeta, tu acceso se activa casi siempre al instante. En 7-Eleven y otras tiendas tarda menos de 1 hora, y en OXXO <b>de 1 a 2 días hábiles</b>. Se abre la página de Mercado Pago y al terminar regresas aquí.</p>
     <button class="pglink" id="pgBack" type="button">Ese no es mi usuario: cambiarlo</button>
     <p class="pgmini" style="text-align:center">¿Prefieres PayPal o estás fuera de México? <a id="pgOld" target="_blank" rel="noopener">Paga con PayPal</a> y te mandamos el acceso por correo en menos de 24 horas.</p>
   </div>
@@ -461,8 +461,8 @@ fetch('../arcade/catalogo.json?t=' + Date.now(), { cache: 'no-store' }).then(r =
   $('#pgRetry').onclick = $('#pgVer').onclick = () => revisa(); $('#pgOtra').onclick = compra; $('#pgOld').href = PAGO;
   $('#pgCopy').onclick = async () => { try { await navigator.clipboard.writeText($('#pgKey').textContent); toast('✅ Clave copiada'); } catch (e) { toast('Mantén presionada la clave para copiarla'); } };
   api({ accion: 'config' }).then(c => { if (!c.ok || !c.activo || (c.modo !== 'live' && !prueba)) return; cfg = c; verBtn();
-    document.querySelectorAll('.pgclave').forEach(e => e.textContent = 'Tu clave al instante, aquí mismo al pagar'); document.querySelectorAll('.pgpago').forEach(e => e.textContent = 'Pago con Mercado Pago, tarjeta, OXXO o PayPal');
-    document.querySelectorAll('.pgfaq').forEach(e => e.innerHTML = 'Con Mercado Pago (tarjeta, saldo, transferencia u OXXO) desde el botón <b>Comprar pase mensual</b>. Escribe tu usuario de TikTok y, al confirmarse el pago, tu clave sale en la pantalla. Con PayPal te llega por correo en menos de 24 horas. Si ya usaste la prueba o ya tienes licencia, se suman 30 días a la misma cuenta.');
+    document.querySelectorAll('.pgclave').forEach(e => e.textContent = 'Tu clave sale aquí mismo al confirmarse el pago: con tarjeta, casi siempre al instante'); document.querySelectorAll('.pgpago').forEach(e => e.textContent = 'Pago con tarjeta, Mercado Pago, transferencia, 7-Eleven, OXXO y otras tiendas, o PayPal');
+    document.querySelectorAll('.pgfaq').forEach(e => e.innerHTML = 'Con Mercado Pago (tarjeta, saldo, transferencia o efectivo en tiendas) desde el botón <b>Comprar pase mensual</b>. Escribe tu usuario de TikTok y, al confirmarse el pago, tu clave sale en la pantalla. Con tarjeta es casi siempre al instante; en 7-Eleven, Circle K, Soriana y otras tiendas tarda menos de 1 hora, y en OXXO de 1 a 2 días hábiles. Si pagas en tienda, vuelve a esta página desde el mismo navegador para ver tu clave. Con PayPal te llega por correo en menos de 24 horas. Si ya usaste la prueba o ya tienes licencia, se suman 30 días a la misma cuenta.');
     document.querySelectorAll('[data-buy]').forEach(a => a.onclick = e => { e.preventDefault(); compra(); });
     if (vuelta) { const pago = qs.get('payment_id') || ''; history.replaceState(null, '', location.pathname + (prueba ? '?prueba-pago=1' : '')); revisa(vuelta, pago); } });
 })();
