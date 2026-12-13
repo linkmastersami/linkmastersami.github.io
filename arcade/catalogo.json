@@ -3,7 +3,7 @@
   "min": 7,
   "actual": 9
  },
- "actualizado": "2026-12-13T00:19:12.000Z",
+ "actualizado": "2026-12-13T03:03:32.834Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -114,8 +114,8 @@
    "nombre": "Gatitos al Trapeador",
    "desc": "Limpia un súper gigante mientras el chat te ensucia el piso o te manda gatitos a trapear",
    "orden": 13,
-   "v": 1,
-   "h": "5fd139bfcbe6",
+   "v": 2,
+   "h": "1af2a03f0e9e",
    "nuevo": "2027-01-12"
   }
  ]
