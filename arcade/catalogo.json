@@ -8,7 +8,7 @@
    "size": 143200778
   }
  },
- "actualizado": "2026-12-14T14:39:20.616Z",
+ "actualizado": "2026-12-14T16:04:06.848Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -17,7 +17,7 @@
    "orden": 1,
    "v": 51,
    "h": "5e84e312243d",
-   "t": 15677064
+   "t": 15657556
   },
   {
    "id": "sobrevive-la-noche",
@@ -26,7 +26,7 @@
    "orden": 2,
    "v": 54,
    "h": "5fd1289807a5",
-   "t": 14039424
+   "t": 14884358
   },
   {
    "id": "defiende-el-castillo",
@@ -35,7 +35,7 @@
    "orden": 3,
    "v": 50,
    "h": "e44dc5ed36c1",
-   "t": 2495199
+   "t": 2497116
   },
   {
    "id": "batalla-galactica",
@@ -44,7 +44,7 @@
    "orden": 4,
    "v": 55,
    "h": "1c1ad4eabba1",
-   "t": 2280623
+   "t": 2269695
   },
   {
    "id": "invasion-espacial-3d",
@@ -53,7 +53,7 @@
    "orden": 5,
    "v": 22,
    "h": "bdf4b379753c",
-   "t": 2345024,
+   "t": 2341467,
    "nuevo": "2026-11-30"
   },
   {
@@ -63,7 +63,7 @@
    "orden": 6,
    "v": 25,
    "h": "d9dd5c1e03a3",
-   "t": 4159202,
+   "t": 4235884,
    "nuevo": "2026-12-12"
   },
   {
@@ -73,7 +73,7 @@
    "orden": 7,
    "v": 21,
    "h": "7ce510e3c9bc",
-   "t": 4898812,
+   "t": 5744091,
    "nuevo": "2026-12-12"
   },
   {
@@ -83,7 +83,7 @@
    "orden": 8,
    "v": 19,
    "h": "44f08f942d84",
-   "t": 2235502,
+   "t": 2189943,
    "nuevo": "2026-12-13"
   },
   {
@@ -93,7 +93,7 @@
    "orden": 9,
    "v": 17,
    "h": "8f7d107f4ea1",
-   "t": 4146652,
+   "t": 4329945,
    "nuevo": "2026-12-21"
   },
   {
@@ -103,7 +103,7 @@
    "orden": 10,
    "v": 15,
    "h": "5f2b582c5b91",
-   "t": 2861294,
+   "t": 2887648,
    "nuevo": "2026-12-23"
   },
   {
@@ -113,18 +113,18 @@
    "orden": 11,
    "v": 18,
    "h": "5a0de2205b7c",
-   "t": 20224870,
+   "t": 21889099,
    "nuevo": "2027-01-07",
    "pago": true
   },
   {
    "id": "el-micro-del-chat",
    "nombre": "El Micro del Chat",
-   "desc": "Maneja el micro, sube al chat de pasajeros y cóbrales el pasaje mientras te echan villanías",
+   "desc": "Maneja libre por la ciudad, el Pueblo Mágico, la colonia y Venecia, y cóbrale el pasaje al chat mientras te echa villanías",
    "orden": 12,
-   "v": 10,
-   "h": "86105df1ec2b",
-   "t": 29627487,
+   "v": 11,
+   "h": "00c5e7c1094d",
+   "t": 30805958,
    "nuevo": "2027-01-11"
   },
   {
@@ -134,7 +134,7 @@
    "orden": 13,
    "v": 10,
    "h": "53ee177721e9",
-   "t": 9824191,
+   "t": 9804394,
    "nuevo": "2027-01-12",
    "pago": true
   }
