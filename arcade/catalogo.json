@@ -8,7 +8,7 @@
    "size": 143582603
   }
  },
- "actualizado": "2026-12-14T20:51:58.793Z",
+ "actualizado": "2026-12-18T15:07:19.684Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -111,33 +111,33 @@
    "nombre": "Ruta del Caos",
    "desc": "Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda",
    "orden": 11,
-   "v": 18,
-   "h": "5a0de2205b7c",
-   "t": 20224870,
+   "v": 19,
+   "h": "7dd57d480949",
+   "t": 20263019,
    "nuevo": "2027-01-07",
-   "pago": true
+   "dia": true
   },
   {
    "id": "el-micro-del-chat",
    "nombre": "El Micro del Chat",
    "desc": "Maneja libre por la ciudad, el Pueblo Mágico, la colonia y Venecia, y cóbrale el pasaje al chat mientras te echa villanías",
    "orden": 12,
-   "v": 12,
-   "h": "ecfa58fde6ad",
-   "t": 30808555,
+   "v": 13,
+   "h": "c54367c29395",
+   "t": 30844471,
    "nuevo": "2027-01-11",
-   "pago": true
+   "dia": true
   },
   {
    "id": "gatitos-al-trapeador",
    "nombre": "Gatitos al Trapeador",
    "desc": "Limpia un súper gigante mientras el chat te ensucia el piso o te manda gatitos a trapear",
    "orden": 13,
-   "v": 10,
-   "h": "53ee177721e9",
-   "t": 9824191,
+   "v": 11,
+   "h": "02bf02ef84fa",
+   "t": 9784855,
    "nuevo": "2027-01-12",
-   "pago": true
+   "dia": true
   }
  ]
 }
