@@ -8,7 +8,7 @@
    "size": 143582603
   }
  },
- "actualizado": "2026-12-18T15:07:19.684Z",
+ "actualizado": "2026-12-18T16:24:41.434Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -137,6 +137,17 @@
    "h": "02bf02ef84fa",
    "t": 9784855,
    "nuevo": "2027-01-12",
+   "dia": true
+  },
+  {
+   "id": "arbol-de-la-comunidad",
+   "nombre": "Árbol de la Comunidad",
+   "desc": "Haz crecer el árbol sin límite con los adornos y regalos del chat mientras los villanos le roban la magia",
+   "orden": 14,
+   "v": 1,
+   "h": "0743d4db2b15",
+   "t": 1258745,
+   "nuevo": "2027-01-18",
    "dia": true
   }
  ]
