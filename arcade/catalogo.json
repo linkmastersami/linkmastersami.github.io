@@ -8,52 +8,52 @@
    "size": 143582603
   }
  },
- "actualizado": "2026-12-18T16:24:41.434Z",
+ "actualizado": "2026-12-18T18:36:08.878Z",
  "juegos": [
   {
    "id": "sube-o-llora",
    "nombre": "Sube o Llora",
    "desc": "Escala 800 m mientras el chat te tira",
    "orden": 1,
-   "v": 51,
-   "h": "5e84e312243d",
-   "t": 15677064
+   "v": 52,
+   "h": "94007fbb5b58",
+   "t": 15640684
   },
   {
    "id": "sobrevive-la-noche",
    "nombre": "Sobrevive la Noche",
    "desc": "Noche tras noche contra hordas de zombis",
    "orden": 2,
-   "v": 54,
-   "h": "5fd1289807a5",
-   "t": 14039424
+   "v": 55,
+   "h": "b6df38947540",
+   "t": 14898343
   },
   {
    "id": "defiende-el-castillo",
    "nombre": "Defiende el Castillo",
    "desc": "Protege tu castillo con tu caballero",
    "orden": 3,
-   "v": 50,
-   "h": "e44dc5ed36c1",
-   "t": 2495199
+   "v": 51,
+   "h": "f5105cbd1b88",
+   "t": 2507833
   },
   {
    "id": "batalla-galactica",
    "nombre": "Batalla Galáctica",
    "desc": "Esquiva balas sector tras sector e invita a un segundo jugador con un enlace",
    "orden": 4,
-   "v": 55,
-   "h": "1c1ad4eabba1",
-   "t": 2280623
+   "v": 56,
+   "h": "772c0b069f6d",
+   "t": 2304287
   },
   {
    "id": "invasion-espacial-3d",
    "nombre": "Invasión Espacial 3D",
    "desc": "Salva la galaxia e invita a un segundo jugador con un enlace",
    "orden": 5,
-   "v": 22,
-   "h": "bdf4b379753c",
-   "t": 2345024,
+   "v": 23,
+   "h": "6a1a4da23843",
+   "t": 2318255,
    "nuevo": "2026-11-30"
   },
   {
@@ -61,9 +61,9 @@
    "nombre": "No Despiertes a la Abuela",
    "desc": "Junta tus cosas sin despertarla e invita hasta 2 jugadores con un enlace",
    "orden": 6,
-   "v": 25,
-   "h": "d9dd5c1e03a3",
-   "t": 4159202,
+   "v": 26,
+   "h": "fa587055bb6e",
+   "t": 4217691,
    "nuevo": "2026-12-12"
   },
   {
@@ -71,9 +71,9 @@
    "nombre": "Tesoro Hundido",
    "desc": "Baja al fondo del mar por el cofre y regrésalo al bote antes de que se acabe el aire",
    "orden": 7,
-   "v": 21,
-   "h": "7ce510e3c9bc",
-   "t": 4898812,
+   "v": 22,
+   "h": "2aab791d3b6b",
+   "t": 5731426,
    "nuevo": "2026-12-12"
   },
   {
@@ -81,9 +81,9 @@
    "nombre": "Dulce Caos",
    "desc": "Derrota al Glotón con los dulces que te pide mientras el chat te ayuda o te sabotea",
    "orden": 8,
-   "v": 19,
-   "h": "44f08f942d84",
-   "t": 2235502,
+   "v": 20,
+   "h": "560d43502a2b",
+   "t": 2206115,
    "nuevo": "2026-12-13"
   },
   {
@@ -91,9 +91,9 @@
    "nombre": "Eternidad 3:33",
    "desc": "Rompe los 5 sellos y vence al Relojero; invita hasta 2 jugadores con un enlace",
    "orden": 9,
-   "v": 17,
-   "h": "8f7d107f4ea1",
-   "t": 4146652,
+   "v": 18,
+   "h": "f2bee4615365",
+   "t": 4371557,
    "nuevo": "2026-12-21"
   },
   {
@@ -101,9 +101,9 @@
    "nombre": "Torre Imposible",
    "desc": "Apila bloques hasta el espacio mientras el chat te ayuda o te sabotea",
    "orden": 10,
-   "v": 15,
-   "h": "5f2b582c5b91",
-   "t": 2861294,
+   "v": 16,
+   "h": "1c2d7e714ef4",
+   "t": 2899709,
    "nuevo": "2026-12-23"
   },
   {
@@ -111,9 +111,9 @@
    "nombre": "Ruta del Caos",
    "desc": "Da la vuelta a la montaña en 9 vehículos mientras el chat te tumba o te ayuda",
    "orden": 11,
-   "v": 19,
-   "h": "7dd57d480949",
-   "t": 20263019,
+   "v": 20,
+   "h": "0760c4a2fc6d",
+   "t": 21114053,
    "nuevo": "2027-01-07",
    "dia": true
   },
@@ -122,9 +122,9 @@
    "nombre": "El Micro del Chat",
    "desc": "Maneja libre por la ciudad, el Pueblo Mágico, la colonia y Venecia, y cóbrale el pasaje al chat mientras te echa villanías",
    "orden": 12,
-   "v": 13,
-   "h": "c54367c29395",
-   "t": 30844471,
+   "v": 14,
+   "h": "4151d96cddff",
+   "t": 30810625,
    "nuevo": "2027-01-11",
    "dia": true
   },
@@ -133,9 +133,9 @@
    "nombre": "Gatitos al Trapeador",
    "desc": "Limpia un súper gigante mientras el chat te ensucia el piso o te manda gatitos a trapear",
    "orden": 13,
-   "v": 11,
-   "h": "02bf02ef84fa",
-   "t": 9784855,
+   "v": 12,
+   "h": "9a998860047d",
+   "t": 9830999,
    "nuevo": "2027-01-12",
    "dia": true
   },
@@ -144,9 +144,9 @@
    "nombre": "Árbol de la Comunidad",
    "desc": "Haz crecer el árbol sin límite con los adornos y regalos del chat mientras los villanos le roban la magia",
    "orden": 14,
-   "v": 1,
-   "h": "0743d4db2b15",
-   "t": 1258745,
+   "v": 2,
+   "h": "4d3e546e3c6f",
+   "t": 1261662,
    "nuevo": "2027-01-18",
    "dia": true
   }
