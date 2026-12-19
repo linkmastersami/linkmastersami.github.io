@@ -8,7 +8,7 @@
    "size": 143582603
   }
  },
- "actualizado": "2026-12-19T04:40:10.335Z",
+ "actualizado": "2026-12-19T11:28:31.329Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -148,6 +148,17 @@
    "h": "af63afb5a91c",
    "t": 1272127,
    "nuevo": "2027-01-18",
+   "dia": true
+  },
+  {
+   "id": "el-elevador",
+   "nombre": "El Elevador",
+   "desc": "Descubre quién es un monstruo disfrazado antes de dejarlo subir, mientras el chat te ayuda, te miente o te mete sustos",
+   "orden": 15,
+   "v": 1,
+   "h": "ee886b3869ef",
+   "t": 2618156,
+   "nuevo": "2027-01-19",
    "dia": true
   }
  ]
