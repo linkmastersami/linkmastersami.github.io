@@ -8,7 +8,7 @@
    "size": 145100600
   }
  },
- "actualizado": "2026-12-27T19:05:34.112Z",
+ "actualizado": "2026-12-28T00:13:10.588Z",
  "juegos": [
   {
    "id": "sube-o-llora",
@@ -122,9 +122,9 @@
    "nombre": "El Micro del Chat",
    "desc": "Maneja libre por la ciudad, el Pueblo Mágico, la colonia y Venecia, y cóbrale el pasaje al chat mientras te echa villanías",
    "orden": 12,
-   "v": 16,
-   "h": "ab43ca3c349e",
-   "t": 30897822,
+   "v": 17,
+   "h": "210b865d4643",
+   "t": 30929506,
    "nuevo": "2027-01-11",
    "dia": true
   },
