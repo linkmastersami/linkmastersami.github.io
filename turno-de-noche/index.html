@@ -89,6 +89,14 @@ h2{margin:0 0 6px;font:400 44px var(--f-t);color:var(--rojo);text-shadow:0 0 18p
 .brand{font-size:12px;letter-spacing:4px;color:#8c8496;margin-top:10px}
 .stats{display:grid;grid-template-columns:1fr auto;gap:5px 18px;font-size:17px;margin:10px 0;text-align:left}
 .stats b{text-align:right}
+#mapa{background:#000c;cursor:pointer}#mapa .hoja{margin:auto;display:flex;align-items:center;gap:18px}
+#mapa .plano{position:relative;padding:12px;background:radial-gradient(ellipse at center,#cdb98c,#a88f61 75%,#7d6843);border-radius:5px;box-shadow:0 10px 40px #000,inset 0 0 40px #4a351f88;transform:rotate(-.5deg)}#mapa canvas{display:block}
+#mapa .campo{position:relative}#mapa .lado{width:140px;text-align:left}#mapa .lado h2{font-size:27px;margin:0 0 6px}#mapa .lado p{margin:4px 0;font-size:15px}#mapa .lado small{color:#bbb;font-size:13px}
+#mapaTu{position:absolute;width:0;height:0}#mapaTu i{position:absolute;left:-13px;top:-13px;width:26px;height:26px;background:#d4152e;clip-path:polygon(50% 0,92% 100%,50% 76%,8% 100%)}#mapaTu::before{content:'';position:absolute;left:-20px;top:-20px;width:40px;height:40px;border-radius:50%;border:3px solid #d4152e;box-sizing:border-box;animation:tuyo 1.4s ease-out infinite}
+@keyframes tuyo{from{transform:scale(.4);opacity:1}to{transform:scale(1.5);opacity:0}}
+@media (orientation:portrait){#mapa .hoja{flex-direction:column}#mapa .lado{width:auto;text-align:center}}
+.res{width:100%;border-collapse:collapse;font-size:16px;margin:4px 0 10px}.res th{font:600 12px var(--f-b);color:var(--gris);padding:3px 4px}.res td{padding:4px;text-align:center;border-top:1px solid #ffffff1c}.res td:first-child,.res th:first-child{text-align:left}.res tr.tot td{border-top:2px solid var(--rojo);font-weight:800;font-size:17px;padding-top:6px}
+@media (max-height:430px){.res{font-size:14px;margin:0 0 6px}.res td{padding:2px 4px}.res tr.tot td{font-size:15px;padding-top:4px}.res th{padding:1px 4px}}
 /* nota: cabe en la pantalla y se cierra tocando donde sea */
 #note{background:#000d;padding:10px max(14px,env(safe-area-inset-right)) 10px max(14px,env(safe-area-inset-left))}
 #note .wrap{display:flex;gap:16px;align-items:center;max-width:980px;width:100%;margin:auto}
@@ -146,7 +154,7 @@ h2{margin:0 0 6px;font:400 44px var(--f-t);color:var(--rojo);text-shadow:0 0 18p
 <div id="hud" hidden>
   <div id="tasks"><h3>NOCHE 1</h3><ul id="taskList"></ul></div>
   <div id="inv"></div>
-  <div id="topR"><div id="bat">🔦<div class="b"><i id="batI"></i></div></div><button class="ib" id="bPause" aria-label="Pausa">II</button></div>
+  <div id="topR"><div id="bat">🔦<div class="b"><i id="batI"></i></div></div><button class="ib" id="bMapa" aria-label="Mapa" style="font-size:24px;letter-spacing:0">🗺️</button><button class="ib" id="bPause" aria-label="Pausa">II</button></div>
   <div id="cross"></div>
   <div id="eye">👁️</div>
   <div id="prompt" hidden></div>
@@ -186,8 +194,8 @@ h2{margin:0 0 6px;font:400 44px var(--f-t);color:var(--rojo);text-shadow:0 0 18p
     <div>
       <h2>CÓMO SE JUEGA</h2>
       <p><b>Celular:</b> palanca a la izquierda para caminar; arrastra a la derecha para mirar. Los botones están a la derecha.</p>
-      <p><b>PC:</b> WASD caminar, ratón mirar, <b>E</b> usar o esconderte, <b>F</b> linterna, <b>Shift</b> correr, <b>C</b> agacharte, <b>Q</b> aventar la botella, <b>Espacio</b> aguantar la respiración.</p>
-      <p><b>Mando 🎮:</b> palancas para caminar y mirar, <b>A/✕</b> usar o esconderte, <b>B/○</b> agacharte, <b>X/□</b> linterna, <b>Y/△</b> botella, <b>RT/R2</b> correr, <b>LT/L2</b> aguantar la respiración, <b>Start</b> pausa.</p>
+      <p><b>PC:</b> WASD caminar, ratón mirar, <b>E</b> usar o esconderte, <b>F</b> linterna, <b>Shift</b> correr, <b>C</b> agacharte, <b>Q</b> aventar la botella, <b>Espacio</b> aguantar la respiración, <b>M</b> mapa.</p>
+      <p><b>Mando 🎮:</b> palancas para caminar y mirar, <b>A/✕</b> usar o esconderte, <b>B/○</b> agacharte, <b>X/□</b> linterna, <b>Y/△</b> botella, <b>RT/R2</b> correr, <b>LT/L2</b> aguantar la respiración, <b>Start</b> pausa, <b>Select</b> mapa.</p>
     </div>
     <div>
       <p>🔦 La linterna se gasta: junta pilas. Si alumbras a algo… te ve.</p>
@@ -205,6 +213,7 @@ h2{margin:0 0 6px;font:400 44px var(--f-t);color:var(--rojo);text-shadow:0 0 18p
     <div class="btns"><button class="btn main" id="resume">▶ Seguir</button><button class="btn alt" id="fsBtn2">⛶ Pantalla completa</button><button class="btn" id="vozBtn">🎙️ Voces: Sí</button><button class="btn" id="toMenu">Salir al menú</button></div>
   </div>
 </div>
+<div class="ov" id="mapa" hidden><div class="hoja"><div class="plano"><div class="campo"><canvas id="mapaCv"></canvas><div id="mapaTu"><i></i></div></div></div><div class="lado"><h2 id="mapaH"></h2><p>Estás en: <b id="mapaD"></b></p><small>Toca para cerrar</small></div></div></div>
 <div class="ov" id="note" hidden>
   <div class="wrap"><div class="paper" id="noteTxt"></div>
     <div class="side"><button class="btn main" id="noteClose">✔ Guardar la nota</button><small>o toca fuera de la hoja</small></div></div>
@@ -214,7 +223,7 @@ h2{margin:0 0 6px;font:400 44px var(--f-t);color:var(--rojo);text-shadow:0 0 18p
     <div>
       <h2 id="endH">NOCHE 1 SUPERADA</h2>
       <p id="endP1">Saliste por la puerta de atrás. Pero el candado del sótano estaba abierto… y no fuiste tú.</p>
-      <p id="endP2" style="color:var(--gris)">Sigue la Noche 2: la oficina del dueño y la capilla.</p>
+      <p id="endP3" style="font-weight:700"></p><p id="endP2" style="color:var(--gris)">Sigue la Noche 2: la oficina del dueño y la capilla.</p>
       <div class="brand">LINK MASTER GAMES</div>
     </div>
     <div>
@@ -256,6 +265,14 @@ const $$=id=>document.getElementById(id), HTML0=$$('app').innerHTML, CH0=Object.
 function aviso(t){ const a=$$('aviso'); a.textContent=t; a.classList.add('ve'); clearTimeout(aviso.t); aviso.t=setTimeout(()=>a.classList.remove('ve'),2600); }
 function tele(h){ const e=$$('tele'); if(h===null){ e.classList.add('va'); setTimeout(()=>{ if(e.classList.contains('va')) e.hidden=true; },750); return; } e.innerHTML=h; e.hidden=false; e.classList.remove('va'); }
 const TITULOS=['','La primera vela','La señora de la capilla','El sótano','La casa de arriba','Don Anselmo'];
+/* cómo te fue en cada noche (se queda guardado para el resumen final): t segundos, c atrapadas, k notas, d dificultad */
+let REG={}; try{ REG=JSON.parse(localStorage.getItem('tdn.reg'))||{}; }catch(e){}
+const DIFN=['Fácil','Normal','Difícil'], NOTN=[0,1,3,2,4,2], hms=t=>{ const h=Math.floor(t/3600), m=Math.floor(t/60)%60, q=n=>String(n).padStart(2,'0'); return h?`${h}:${q(m)}:${q(t%60)}`:`${m}:${q(t%60)}`; };
+function resumen(){ const L=[1,2,3,4,5].map(n=>REG[n]), H=L.filter(Boolean), s=k=>H.reduce((a,r)=>a+r[k],0), c=s('c'), falta=5-H.length, d=new Set(H.map(r=>r.d));
+  const tabla=`<table class="res"><tr><th>Noche</th><th>Dificultad</th><th>Tiempo</th><th>Te atrapó</th><th>Notas</th></tr>`+L.map((r,i)=>`<tr><td>${i+1}</td>`+(r?`<td>${DIFN[r.d]}</td><td>${hms(r.t)}</td><td>${r.c}</td><td>${r.k}/${NOTN[i+1]}</td></tr>`:'<td>—</td><td>—</td><td>—</td><td>—</td></tr>')).join('')+`<tr class="tot"><td>Total</td><td>${d.size===1?DIFN[[...d][0]]:'Varias'}</td><td>${hms(s('t'))}</td><td>${c}</td><td>${s('k')}/${NOTN.reduce((a,b)=>a+b)}</td></tr></table>`;
+  const v=c===1?'1 vez':c+' veces';
+  const frase=falta?`Te ${falta===1?'falta 1 noche':'faltan '+falta+' noches'} por contar: ${falta===1?'juégala':'juégalas'} para tener tu total completo.`:c===0?'🏆 Perfecto: nadie te atrapó en las 5 noches.':c<=3?`😎 Sangre fría: solo te ${c===1?'atrapó':'atraparon'} ${v} en las 5 noches.`:c<=9?`😮‍💨 Sobreviviste: te atraparon ${v} en las 5 noches.`:`💀 De milagro: te atraparon ${v}, pero terminaste el turno.`;
+  return {tabla,frase}; }
 /* ================= sonido: vive fuera de la partida para que no se corte al pasar de noche ================= */
 const TA=window.TDN_AUDIO||{v:{},s:{}}; let AC=null, master=null, sfxB=null, vozB=null, vozM=null, musB=null, ambB=null, AUDHOLD=false; const BUF={}, SP={pan:0}; let SUELO='mad', MONN=1;
 let VOZ=true; try{ VOZ=localStorage.getItem('tdn.voz')!=='0'; }catch(e){}
@@ -1446,7 +1463,7 @@ function dosPisos(){ const out=new Set([cam,MON,DUST,pit,...DEAD]), bb=new T3.Bo
 const DIF=[{mon:.78,bat:.55,breath:8,hear:.7},{mon:1,bat:.75,breath:6,hear:1},{mon:1.22,bat:1,breath:4.5,hear:1.3}];
 let dif=op.dif??1, state='menu';
 const P={x:0,z:0,yaw:0,pitch:0,h:1.6,crouch:false,run:false,light:true,bat:100,hidden:null,breath:1,holding:false,bob:0,stepT:0,near:false,exposed:0};
-const S={inv:{},candles:0,key:false,notes:0,caught:0,t0:0,k1:false,k2:false,code:false,fuses:0,power:false,ovenOff:false,half:[0,0],clockOk:false,ringOn:false,placed:0,bell:0,done:false};
+const S={t:0,inv:{},candles:0,key:false,notes:0,caught:0,t0:0,k1:false,k2:false,code:false,fuses:0,power:false,ovenOff:false,half:[0,0],clockOk:false,ringOn:false,placed:0,bell:0,done:false};
 const START=find('S')[0];
 function taskPaint(){ const L=N===1?[[S.candles>=3,`Prende las velas de la sala (${S.candles}/3)`],[S.key,'Encuentra la llave de la puerta de atrás'],[false,'Sal por la puerta de atrás']]
     :N===2?[[S.k1,'Toma la llave de la oficina (altar de la capilla)'],[S.code,S.code?`Combinación: ${CODE.join(' · ')}`:'Descubre la combinación de la caja fuerte'],[S.k2,'Abre la caja fuerte de la oficina'],[false,'Sal por el portón del cuarto de embalsamar']]
@@ -1457,7 +1474,7 @@ function taskPaint(){ const L=N===1?[[S.candles>=3,`Prende las velas de la sala 
 function invPaint(){ const e=Object.entries(S.inv).filter(([k,n])=>n>0); $('inv').innerHTML=e.map(([k,n])=>`<div>${ITEMS[k].ico}${n>1?`<b>${n}</b>`:''}</div>`).join(''); $('bThrow').hidden=!(S.inv.T>0)||!!P.hidden; }
 function say(t,s,ms=2600){ const m=$('msg'); m.innerHTML=t+(s?`<small>${s}</small>`:''); m.style.opacity=1; clearTimeout(say.t); say.t=setTimeout(()=>m.style.opacity=0,ms); }
 function placePlayer(){ P.x=cx(START[0]); P.z=cz(START[1]); P.yaw=N===3?Math.PI:N===5?Math.PI/2:-Math.PI/2; if(N===5) setFloor(0); P.pitch=0; P.hidden=null; P.crouch=false; $('hideOv').hidden=true; }
-function newGame(){ Object.assign(S,{inv:{},candles:0,key:false,notes:0,caught:0,t0:performance.now(),k1:false,k2:false,code:false,fuses:0,power:false,ovenOff:false,half:[0,0],clockOk:false,ringOn:false});
+function newGame(){ Object.assign(S,{t:0,inv:{},candles:0,key:false,notes:0,caught:0,t0:performance.now(),k1:false,k2:false,code:false,fuses:0,power:false,ovenOff:false,half:[0,0],clockOk:false,ringOn:false});
   if(N===5) don5Reset();
   if(N===4){ INTER.forEach(it=>{ if(it.type==='clock') it.done=false; }); clockG.h=12; clockG.m=0; ckHands(); vitro.t=0; GUESTS.forEach(g=>g.h.rotation.y=0); }
   opened.clear(); Object.values(gates).forEach(G=>{ G.k=0; G.open=false; G.it.done=false; G.L.rotation.y=0; G.R.rotation.y=0; });
@@ -1473,11 +1490,12 @@ function wake(){ mon.state='rising'; mon.riseT=0; SFX.sting(); setTimeout(()=>SF
 const keys={};
 addEventListener('keydown',e=>{ if(e.repeat) return; keys[e.code]=true;
   if(state==='note'&&(e.code==='KeyE'||e.code==='Escape'||e.code==='Enter')){ closeNote(); return; }
+  if(state==='mapa'){ if(['KeyM','Escape','KeyE','Enter','Tab'].includes(e.code)){ e.preventDefault(); cierraMapa(); } return; }
   if(state==='clock'){ const k={Escape:'x',Enter:'ok',ArrowRight:'m+',ArrowLeft:'m-',ArrowUp:'h+',ArrowDown:'h-'}[e.code]; if(k) ckKey(k); return; }
   if(state==='safe'){ const m=e.code.match(/^(?:Digit|Numpad)(\d)$/); if(m) padKey(m[1]); else if(e.code==='Backspace') padKey('del'); else if(e.code==='Escape') padKey('x'); return; }
   if(state==='peli'){ if(['Escape','Enter','NumpadEnter'].includes(e.code)) saltaPeli(); return; }
   if(state!=='play'){ if(e.code==='Escape'&&state==='pause') resume(); return; }
-  if(e.code==='KeyE') use(); if(e.code==='KeyF') toggleLight(); if(e.code==='KeyC'||e.code==='ControlLeft') P.crouch=!P.crouch; if(e.code==='KeyQ') throwBottle(); if(e.code==='Escape') pauseGame(); });
+  if(e.code==='KeyM'){ abreMapa(); return; } if(e.code==='KeyE') use(); if(e.code==='KeyF') toggleLight(); if(e.code==='KeyC'||e.code==='ControlLeft') P.crouch=!P.crouch; if(e.code==='KeyQ') throwBottle(); if(e.code==='Escape') pauseGame(); });
 addEventListener('keyup',e=>{ keys[e.code]=false; });
 $('cv').addEventListener('click',()=>{ if(state==='play'&&!isTouch()&&$('cv').requestPointerLock) $('cv').requestPointerLock(); });
 addEventListener('mousemove',e=>{ if(state!=='play'||document.pointerLockElement!==$('cv')) return; look(e.movementX,e.movementY,.0022); });
@@ -1762,9 +1780,10 @@ function respawn(){ placePlayer(); P.bat=Math.max(P.bat,50); P.light=true; MON.u
 
 /* ================= ganar ================= */
 function winLevel(){ state='win'; releaseTouch(); callaV('m'); SFX.unlock(); document.exitPointerLock&&document.exitPointerLock(); $('black').style.transition='opacity .8s'; $('black').style.opacity=1; $('red').style.opacity=0;
-  const t=Math.round((performance.now()-S.t0)/1000), tm=`${Math.floor(t/60)}:${String(t%60).padStart(2,'0')}`; try{ if(+(localStorage.getItem('tdn.noche')||0)<N) localStorage.setItem('tdn.noche',String(N)); if(N<5) localStorage.setItem('tdn.sel',N+1); }catch(e){}
-  setTimeout(()=>peli('f'+N,()=>{ if(N<5){ state='win'; tele(`<h2>NOCHE ${N} SUPERADA</h2><p>Tiempo ${tm} · Te ${S.caught===1?'atrapó 1 vez':'atrapó '+S.caught+' veces'}</p><i>Preparando la noche ${N+1}…</i>`); setTimeout(()=>goNight(N+1,{auto:1}),2300); return; }
-    $('endStats').innerHTML=`<span>Tiempo</span><b>${tm}</b><span>Veces que te atrapó</span><b>${S.caught}</b><span>Notas leídas</span><b>${S.notes}/2</b><span>Dificultad</span><b>${['Fácil','Normal','Difícil'][dif]}</b>`;
+  const t=Math.round(S.t), tm=hms(t); REG[N]={t,c:S.caught,k:Math.min(S.notes,NOTN[N]),d:dif}; try{ localStorage.setItem('tdn.reg',JSON.stringify(REG)); }catch(e){}
+  try{ if(+(localStorage.getItem('tdn.noche')||0)<N) localStorage.setItem('tdn.noche',String(N)); if(N<5) localStorage.setItem('tdn.sel',N+1); }catch(e){}
+  setTimeout(()=>peli('f'+N,()=>{ if(N<5){ state='win'; tele(`<h2>NOCHE ${N} SUPERADA</h2><p>${DIFN[dif]} · Tiempo ${tm} · Te ${S.caught===1?'atrapó 1 vez':'atrapó '+S.caught+' veces'}</p><i>Preparando la noche ${N+1}…</i>`); setTimeout(()=>goNight(N+1,{auto:1}),2300); return; }
+    { const q=resumen(); $('endStats').className=''; $('endStats').innerHTML=q.tabla; $('endP3').textContent=q.frase; }
     state='win'; $('end').hidden=false; $('end').scrollTop=0; $('black').style.opacity=0; }),900); }
 if(N===5){ $('endH').textContent='FIN DEL TURNO'; $('endP1').textContent='Afuera ya olía a pan. Ese día por fin hubo cuatro entierros en el pueblo, y la funeraria Los Cipreses no volvió a abrir.';
   $('endP2').textContent='Y en el libro de registro, el último renglón ya tiene tu nombre.'; $('again').classList.add('main'); }
@@ -1780,7 +1799,7 @@ if(N===3) $('menuTxt').textContent='Tercera noche. Bajaste al sótano a buscar a
 if(N===5) $('menuTxt').textContent='Última noche. Llegaste a la planta baja, pero la puerta principal tiene cadenas. Arriba, Don Anselmo se levantó de la mesa.';
 if(N===4) $('menuTxt').textContent='Cuarta noche. El montacargas te dejó en un segundo piso que no sale en ningún plano. Hay una mesa puesta… y una novia sentada en la cabecera.';
 if(N===2) $('menuTxt').textContent='Segunda noche. El dueño te dejó un recado en el mostrador… y en la capilla alguien reza desde hace cuarenta años.';
-function limpia(){ ['menu','end','pause','note','safe','clock','how'].forEach(id=>$(id).hidden=true); gpFoco(null); }
+function limpia(){ ['menu','end','pause','note','mapa','safe','clock','how'].forEach(id=>$(id).hidden=true); gpFoco(null); }
 function startGame(){ initAudio(); goFS(); limpia(); newGame(); $('hud').style.display=''; $('touch').style.display=''; peli('i'+N,arranca); }
 function arranca(){ limpia(); vidaReset(); newGame(); $('hud').hidden=false; $('hud').style.display=''; $('touch').style.display=''; $('touch').hidden=!tactil(); state='intro'; introT=0;
   $('black').style.transition='none'; $('black').style.opacity=1; requestAnimationFrame(()=>{ $('black').style.transition='opacity 2s'; $('black').style.opacity=0; });
@@ -1792,7 +1811,7 @@ $('play').onclick=startGame; $('again').onclick=startGame;
 function pauseGame(){ if(state!=='play') return; state='pause'; releaseTouch(); $('pause').hidden=false; document.exitPointerLock&&document.exitPointerLock(); hold(true); }
 function resume(){ hold(false); $('pause').hidden=true; state='play'; last=performance.now(); goFS(); }
 $('resume').onclick=resume;
-function toMenu(){ ['pause','end','hud','touch','note','safe','clock'].forEach(id=>$(id).hidden=true); $('menu').hidden=false; state='menu'; $('black').style.opacity=0; hold(false); callaV('h'); callaV('m'); gpFoco(null); }
+function toMenu(){ ['pause','end','hud','touch','note','mapa','safe','clock'].forEach(id=>$(id).hidden=true); $('menu').hidden=false; state='menu'; $('black').style.opacity=0; hold(false); callaV('h'); callaV('m'); gpFoco(null); }
 const vozTxt=()=>{ $('vozBtn').textContent='🎙️ Voces: '+(VOZ?'Sí':'No'); }; vozTxt(); $('vozBtn').onclick=()=>{ VOZ=!VOZ; try{ localStorage.setItem('tdn.voz',VOZ?'1':'0'); }catch(e){} vozTxt(); };
 $('toMenu').onclick=toMenu; $('toMenu2').onclick=toMenu;
 
@@ -2287,7 +2306,7 @@ const panDe=(x,z)=>{ const dx=x-P.x, dz=z-P.z, d=Math.hypot(dx,dz); return d<.4?
 function vidaReset(){ VD.u.clear(); VD.q.length=0; VD.st=''; VD.bk=9; VD.am=6; callaV('h'); callaV('m'); preV(['a','b','c','d','e','f'].map(x=>'m'+N+x).concat(['a','b','c'].map(x=>'p'+N+x),'hid','bat')); }
 function ladra(id,v=1){ if(hablaV('m')||hablaV('h')) return; const d=Math.hypot(P.x-mon.x,P.z-mon.z); habla(id,{c:'m',v:v*Math.max(.3,1.15-d/16),pan:panDe(mon.x,mon.z)}); }
 function vida(dt){ const play=state==='play', ex=PEL&&MUNDO==='ext', ch=play&&(mon.state==='chase'||(N===5&&rage)); 
-  fondo('lluvia',ex&&!EXT.alba?.34:(N===1||N===2)&&(play||PEL)?.035:0); fondo('viento',ex?.3:(play||state==='note')?.09:0,2); fondo('persecucion',ch?.85:0,ch?.5:3); fondo('musica',state==='menu'?.55:PEL?.5:ch?0:play?.13:.1,2.5);
+  fondo('lluvia',ex&&!EXT.alba?.34:(N===1||N===2)&&(play||PEL)?.035:0); fondo('viento',ex?.3:(play||state==='note'||state==='mapa')?.09:0,2); fondo('persecucion',ch?.85:0,ch?.5:3); fondo('musica',state==='menu'?.55:PEL?.5:ch?0:play?.13:.1,2.5);
   if(state==='scare'&&VD.st!=='caught'){ VD.st='caught'; callaV('h'); callaV('m'); gpVibra(1,900); } if(!play) return;
   if(mon.state!==VD.st){ const a=VD.st; VD.st=mon.state; if(mon.state==='chase'){ if(N===2) ladra('m2c'); else if(N===4) ladra('m4c'); else ladra('m'+N+'c'); gpVibra(.6,350); } else if(mon.state==='rising'){ una(N===1?'p1a':N===2?'p2a':'',1); if(N===3) ladra('m3a'); } else if(a==='pray'&&N===4) ladra('m4a'); else if(a==='pray'&&N===5&&!rage) ladra('m5b'); }
   if(awakeMon()&&mon.state!=='chase'&&(VD.bk-=dt)<0){ const d=Math.hypot(P.x-mon.x,P.z-mon.z), piso=N!==5||flo(P.z)===flo(mon.z); if(d<13&&piso){ ladra(P.hidden&&N===2?'m2b':P.hidden&&N===5?'m5a':'m'+N+(Math.random()<.5?'a':'b')); VD.bk=15+Math.random()*12; } else VD.bk=3; }
@@ -2297,6 +2316,26 @@ function vida(dt){ const play=state==='play', ex=PEL&&MUNDO==='ext', ch=play&&(m
   if(VD.q.length&&!hablaV('h')&&!hablaV('m')){ VD.qt+=dt; if(VD.qt>VD.q[0][1]){ VD.qt=0; const id=VD.q.shift()[0]; if(id) habla(id); } }
   if((VD.am-=dt)<0){ VD.am=(ch?14:7)+Math.random()*12; const p=Math.random()*1.7-.85, L={1:['tabla3','susurro1','rechina1','tabla2','trueno1','reloj'],2:['susurro2','tabla3','trueno2','rechina1','lobo','susurro3'],3:['metal','temblor','susurro3','llave','quejido'],4:['porcelana','tabla3','susurro1','rechina2','reloj','tabla2'],5:['tabla3','porcelana','susurro2','rechina1','metal','lobo','quejido']}[N], n=L[ri(L.length)]; smp(n,({trueno1:.5,trueno2:.5,temblor:.35,metal:.22,llave:.2,lobo:.3,quejido:.16,susurro1:.3,susurro2:.3,susurro3:.3}[n]||.34),.85+Math.random()*.2,0,p); } }
 
+/* ================= mapa: solo el plano y dónde estás (sin objetos, sin fantasmas y sin marcar la salida: así lo pidió Samuel) ================= */
+const MNOM={recep:'Recepción',sala:'Sala de velación',bano:'Baño',oficina:'Oficina',capilla:'Capilla',pasillo:'Pasillo',bodega:'Bodega',embalsamar:'Embalsamado',almacen:'Almacén',maquinas:'Máquinas',morgue:'Morgue',tunel:'Túnel',archivo:'Archivo',crematorio:'Crematorio',estancia:'Estancia',comedor:'Comedor',cuarto:'Cuarto de Lucía',taller:'Taller',vestibulo:'Vestíbulo',alcoba:'Recámara'};
+let mapaT=0; if(document.fonts&&document.fonts.load) document.fonts.load('16px "Special Elite"').catch(()=>{});
+function pintaMapa(){ const [px,py]=cellOf(P.x,P.z), y0=N===5&&py>=24?24:0, y1=N===5&&py<24?18:H, NH=y1-y0, piso=(x,y)=>y>=y0&&y<y1&&x>0&&x<W-1&&!'#X'.includes(at(x,y));
+  const S1=Math.max(8,Math.min((innerWidth-(innerWidth>innerHeight?230:50))/W,(innerHeight-86)/NH,44)), dp=Math.min(3,(devicePixelRatio||1)*(S1<26?1.5:1)), c=$('mapaCv'), g=c.getContext('2d'); c.width=W*S1*dp; c.height=NH*S1*dp; c.style.width=W*S1+'px'; c.style.height=NH*S1+'px'; g.scale(dp*S1,dp*S1); g.translate(0,-y0);
+  // hueco de puerta: pared a los dos lados
+  const hueco=(x,y)=>!piso(x-1,y)&&!piso(x+1,y)&&(piso(x,y-1)||piso(x,y+1))?'h':!piso(x,y-1)&&!piso(x,y+1)&&(piso(x-1,y)||piso(x+1,y))?'v':'';
+  const caja=(x,y,m,t)=>{ const q=t==='h'?[.0,m]:t==='v'?[m,.0]:[m,m]; g.fillRect(x-q[0],y-q[1],1+q[0]*2,1+q[1]*2); }, cada=f=>{ for(let y=y0;y<y1;y++) for(let x=0;x<W;x++) if(piso(x,y)) f(x,y,hueco(x,y)); };
+  g.fillStyle='#4a3524'; cada((x,y,t)=>caja(x,y,.56,t)); if(N===1) for(let y=y0+1;y<y1-1;y++) for(let x=1;x<W-1;x++) if(!piso(x,y)){ let n=0; for(let a=-1;a<2;a++) for(let b=-1;b<2;b++) if(piso(x+a,y+b)) n++; if(n>2) g.fillRect(x,y,1,1); } g.fillStyle='#d9c9a2'; cada((x,y,t)=>caja(x,y,.36,t));
+  g.strokeStyle='rgba(74,53,36,.13)'; g.lineWidth=.04; cada((x,y,t)=>{ if(!t) g.strokeRect(x,y,1,1); });
+  const Z={}; cada((x,y,t)=>{ if(t) return; const k=room(x,y), z=Z[k]||(Z[k]={x0:99,x1:0,y0:99,y1:0}); z.x0=Math.min(z.x0,x); z.x1=Math.max(z.x1,x+1); z.y0=Math.min(z.y0,y); z.y1=Math.max(z.y1,y+1); });
+  g.setTransform(dp,0,0,dp,0,0); g.fillStyle='#3a2616'; g.textAlign='center'; g.textBaseline='middle';
+  for(const k in Z){ const z=Z[k], an=(z.x1-z.x0+.3)*S1, nom=MNOM[k]||k; let L=[nom], f=Math.max(13,Math.min(24,S1*.62)); const mide=()=>{ g.font=`${f}px "Special Elite","Courier New",monospace`; return Math.max(...L.map(l=>g.measureText(l).width)); };
+    if(mide()>an&&nom.includes(' ')){ const i=nom.lastIndexOf(' '); L=[nom.slice(0,i),nom.slice(i+1)]; } const w=mide(); if(w>an){ f*=an/w; mide(); } L.forEach((l,i)=>g.fillText(l,(z.x0+z.x1)/2*S1,((z.y0+z.y1)/2-y0)*S1+(i-(L.length-1)/2)*f*1.1)); }
+  const m=$('mapaTu'); m.style.left=P.x/CELL*S1+'px'; m.style.top=(P.z/CELL-y0)*S1+'px'; m.firstElementChild.style.transform=`rotate(${-P.yaw}rad)`;
+  $('mapaH').textContent=N===5?(y0?'Planta baja':'Segundo piso'):N===4?'Segundo piso':N===3?'Sótano':'Planta baja'; $('mapaD').textContent=MNOM[room(px,py)]||''; }
+function abreMapa(){ if(state!=='play') return; state='mapa'; mapaT=performance.now(); releaseTouch(); document.exitPointerLock&&document.exitPointerLock(); $('mapa').hidden=false; pintaMapa(); SFX.page(); }
+function cierraMapa(){ if(state!=='mapa'||performance.now()-mapaT<350) return; $('mapa').hidden=true; SFX.page(); state='play'; last=performance.now(); if(!isTouch()&&!GPO.on&&$('cv').requestPointerLock) try{ const p=$('cv').requestPointerLock(); p&&p.catch&&p.catch(()=>{}); }catch(e){} }
+$('bMapa').onclick=()=>abreMapa(); $('mapa').addEventListener('click',()=>cierraMapa()); addEventListener('resize',()=>{ if(state==='mapa') pintaMapa(); });
+
 /* ================= mando (Xbox, PlayStation y los de celular) ================= */
 const GP={mx:0,mz:0,run:false,br:false,foco:null,rep:0,l3:false};
 const gpNom=()=>GPO.ps?{a:'✕',b:'○',x:'□',y:'△',lt:'L2',rt:'R2'}:{a:'A',b:'B',x:'X',y:'Y',lt:'LT',rt:'RT'};
@@ -2305,15 +2344,15 @@ const tecla=()=>GPO.on?`  [${gpNom().a}]`:isTouch()?'':'  [E]';
 function gpVibra(f,ms){ if(!GPO.on||!navigator.getGamepads) return; const p=[...navigator.getGamepads()].find(q=>q&&q.index===GPO.i); try{ const v=p&&p.vibrationActuator; if(v&&v.playEffect) v.playEffect('dual-rumble',{duration:ms,strongMagnitude:f,weakMagnitude:f}).catch(()=>{}); }catch(e){} }
 function gpModo(on){ if(GPO.on===on) return; GPO.on=on; document.body.classList.toggle('conmando',on); if(on) releaseTouch(); if(['play','intro'].includes(state)) $('touch').hidden=!tactil(); if(!on) gpFoco(null); GP.mx=GP.mz=0; GP.run=GP.br=GP.l3=false; }
 function gpFoco(b){ if(GP.foco) GP.foco.classList.remove('gpf'); GP.foco=b; if(b){ b.classList.add('gpf'); b.scrollIntoView({block:'nearest'}); } }
-const gpCaja=()=>['gira','how','pause','note','safe','clock','end','menu'].map($).find(e=>e&&!e.hidden);
+const gpCaja=()=>['gira','how','mapa','pause','note','safe','clock','end','menu'].map($).find(e=>e&&!e.hidden);
 function gpMueve(dx,dy){ const c=gpCaja(); if(!c) return; const L=[...c.querySelectorAll('button')].filter(b=>b.offsetParent); if(!L.length) return; if(!GP.foco||!L.includes(GP.foco)){ gpFoco(c.querySelector('.btn.main:not([hidden])')||L[0]); return; }
   const r=GP.foco.getBoundingClientRect(), X=r.left+r.width/2, Y=r.top+r.height/2; let m=null, s=1e9; L.forEach(b=>{ if(b===GP.foco) return; const q=b.getBoundingClientRect(), x=q.left+q.width/2-X, y=q.top+q.height/2-Y, al=x*dx+y*dy; if(al<4) return; const la=dy?Math.max(0,Math.abs(x)-(q.width+r.width)/2):Math.max(0,Math.abs(y)-(q.height+r.height)/2), v=al+la*3+(Math.abs(x*dy)+Math.abs(y*dx))*.02; if(v<s){ s=v; m=b; } }); if(m){ gpFoco(m); SFX.ui(); } }
 function gpTick(dt){ if(dead||!navigator.getGamepads) return; let p=null; for(const q of navigator.getGamepads()) if(q&&q.connected&&(q.buttons.length>9)){ if(!p||q.index===GPO.i) p=q; } if(!p){ if(GPO.on){ gpModo(false); if(state==='play'){ pauseGame(); } } return; }
   const ax=i=>{ const v=p.axes[i]||0; return Math.abs(v)<.16?0:(v-Math.sign(v)*.16)/.84; }, B=i=>{ const b=p.buttons[i]; return !!b&&(b.pressed||b.value>.4); }, now=p.buttons.map((b,i)=>B(i)), pr=i=>now[i]&&!GPO.prev[i]; const lx=ax(0), ly=ax(1), rx=ax(2), ry=ax(3);
   const algo=now.some((v,i)=>v&&!GPO.prev[i])||Math.abs(lx)+Math.abs(ly)+Math.abs(rx)+Math.abs(ry)>.3; if(algo){ if(!GPO.on){ GPO.i=p.index; GPO.ps=/sony|054c|dualsense|dualshock|playstation/i.test(p.id); gpModo(true); aviso('🎮 Mando conectado'); } if(p.index===GPO.i){ initAudio(); if(AC&&AC.state==='suspended'&&!AUDHOLD&&!GPO.av){ GPO.av=1; setTimeout(()=>{ if(AC.state==='suspended') aviso('🔈 Toca la pantalla o haz un clic para activar el sonido'); },700); } } }
   if(GPO.on){ if(state==='play'){ GP.mx=lx; GP.mz=ly; if(pr(10)) GP.l3=!GP.l3; if(Math.hypot(lx,ly)<.2) GP.l3=false; GP.run=now[7]||now[5]||GP.l3; GP.br=now[6]||now[4]; const cu=v=>Math.sign(v)*Math.pow(Math.abs(v),1.6); if(rx||ry) look(cu(rx)*dt*1000,cu(ry)*dt*760,.0027);
-      if(pr(0)) use(); if(pr(1)){ if(P.hidden) use(); else P.crouch=!P.crouch; } if(pr(2)) toggleLight(); if(pr(3)) throwBottle(); if(pr(9)) pauseGame(); }
-    else { GP.mx=GP.mz=0; GP.run=GP.br=false; if(state==='peli'){ if(pr(1)||pr(9)) saltaPeli(); }
+      if(pr(0)) use(); if(pr(1)){ if(P.hidden) use(); else P.crouch=!P.crouch; } if(pr(2)) toggleLight(); if(pr(3)) throwBottle(); if(pr(9)) pauseGame(); else if(pr(8)) abreMapa(); }
+    else { GP.mx=GP.mz=0; GP.run=GP.br=false; if(state==='mapa'){ if(pr(0)||pr(1)||pr(8)||pr(9)) cierraMapa(); } else if(state==='peli'){ if(pr(1)||pr(9)) saltaPeli(); }
       else { let dx=(now[15]?1:0)-(now[14]?1:0), dy=(now[13]?1:0)-(now[12]?1:0); if(!dx&&!dy){ if(Math.abs(lx)>.55&&Math.abs(lx)>Math.abs(ly)) dx=Math.sign(lx); else if(Math.abs(ly)>.55) dy=Math.sign(ly); } GP.rep-=dt; if(!dx&&!dy) GP.rep=0; else if(GP.rep<=0){ GP.rep=GP.r1?.16:.34; GP.r1=true; if(state==='clock') ckKey(dx?(dx>0?'m+':'m-'):(dy<0?'h+':'h-')); else if(state==='note'){ $('note').scrollTop+=dy*60; } else gpMueve(dx,dy); } if(!dx&&!dy) GP.r1=false;
         const c=gpCaja(); if(c&&GP.foco&&!c.contains(GP.foco)) gpFoco(null); if(c&&!GP.foco&&state!=='clock') gpMueve(0,0);
         if(pr(0)){ if(state==='note') closeNote(); else if(state==='clock') ckKey('ok'); else if(GP.foco&&c&&c.contains(GP.foco)){ initAudio(); GP.foco.click(); } }
@@ -2323,7 +2362,7 @@ function gpTick(dt){ if(dead||!navigator.getGamepads) return; let p=null; for(co
 addEventListener('touchstart',()=>gpModo(false),{passive:true}); addEventListener('mousedown',()=>gpModo(false)); addEventListener('keydown',()=>gpModo(false));
 
 function loop(now){ if(dead) return; requestAnimationFrame(loop); paso(now); }
-function paso(now){ const dt=Math.max(0,Math.min(.05,(now-last)/1000)); last=now; gpTick(dt); if(dead) return; frame(dt,now); if(state==='peli') peliTick(dt,now); vida(dt); renderFrame(); gqWatch(dt); }
+function paso(now){ const dt=Math.max(0,Math.min(.05,(now-last)/1000)); if(['play','note','mapa','clock','safe','scare','cine','stairs'].includes(state)) S.t+=Math.max(0,Math.min(1,(now-last)/1000)); last=now; gpTick(dt); if(dead) return; frame(dt,now); if(state==='peli') peliTick(dt,now); vida(dt); renderFrame(); gqWatch(dt); }
 if(N===5) dosPisos();
 taskPaint(); R.compile(scene,cam); $('loading').hidden=true; requestAnimationFrame(loop);
 if(op.auto){ tele(`<h2>NOCHE ${N}</h2><p>${TITULOS[N]}</p>`); setTimeout(()=>{ startGame(); tele(null); },2300); } else tele(null);
