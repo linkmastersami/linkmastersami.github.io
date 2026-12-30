@@ -109,6 +109,15 @@ const NX_TEXTS = {
   'The room is full. Try again when someone leaves.': 'La sala está llena. Prueba cuando alguien salga.',
   'The two connections could not reach each other directly. Try from another Wi-Fi or with mobile data.':
     'Los dos internet no lograron conectarse entre sí. Prueba desde otro Wi-Fi o con datos móviles.',
+  'Looking for the room…': 'Buscando la sala…',
+  'The room answered! Opening the way…': '¡La sala contestó! Abriendo el camino…',
+  'Trying other ways in. This can take a little while…': 'Probando otros caminos. Puede tardar un poquito…',
+  'It did not connect yet. Catching our breath: {s} s': 'Todavía no conecta. Tomando aire: {s} s',
+  'Next: attempt {n} of {total}': 'Sigue el intento {n} de {total}',
+  'Attempt {n} of {total}': 'Intento {n} de {total}',
+  'Tap the picture to jump': 'Toca el dibujo para brincar',
+  'We tried several times and the two connections did not meet. Close the room on the Switch, open it again and try once more, or change to another Wi-Fi or mobile data.':
+    'Probamos varias veces y los dos internet no lograron conectarse. Cierra la sala en la Switch, ábrela otra vez y vuelve a intentar, o cambia a otro Wi-Fi o a datos móviles.',
   'This browser cannot join with the code.': 'Este navegador no puede entrar con el código.',
   'Could not establish the video connection.': 'No pudimos recibir la imagen. Vuelve a intentarlo.',
   'Connection failed.': 'No se pudo conectar. Vuelve a intentarlo.',

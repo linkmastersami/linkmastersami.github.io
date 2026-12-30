@@ -61,7 +61,7 @@ async function exportLogs() {
 }
 // Update check (Link Master Games): this page against the published one. Both are known by the key in sw.js, which changes with
 // every file of the page; sella_version.py writes it here too.
-const LMG_PAGINA = '6b613809bb7c';
+const LMG_PAGINA = 'ebfa1a867490';
 const updateCache = 'lmg-remoto-';
 let updateRunning = false,
   updateFound = '';
@@ -599,7 +599,14 @@ function joinStatus(text) {
   el('joinStatus').textContent = failed ? T(text) : '';
   el('joinStatus').hidden = !failed;
   el('joinForm').classList.toggle('bad-codes', failed && codeErrors.has(text));
+  if (busy) LmgEspera.abre(T('Looking for the room…'));
+  else LmgEspera.cierra();
   el('connect').textContent = T(busy ? 'Connecting…' : 'Join');
+}
+// What directo.js reports, told to the person on the waiting screen (espera.js).
+function joinStep(text) {
+  if (/^direct: the (console|room) answered/.test(text)) LmgEspera.di(T('The room answered! Opening the way…'));
+  else if (/^direct: trying/.test(text)) LmgEspera.di(T('Trying other ways in. This can take a little while…'));
 }
 // ---- the two five-character codes: one input each, drawn as five boxes ----
 const codeInputs = ['sessionId', 'password'].map(el);
@@ -997,26 +1004,86 @@ function useConnection(unit, current = epoch, note = null) {
   if (connection.connectionState === 'connected') changed();
 }
 // Without a server: the published copy of the page (directo.js) finds the computer with the code alone.
+// Two routers that change ports do not always meet at the first try, so it starts over by itself. Each attempt is a new guest for the
+// console, which opens a new port for it; the pause lets it drop the guest that did not get in (Directo.c, `paciencia`: up to 23 s from
+// its answer, of which the page has already waited 15) and gives both routers a rest.
+const JOIN_ATTEMPTS = 3,
+  JOIN_PAUSES = [10000, 20000],
+  NO_PATH = 'The two connections could not reach each other directly. Try from another Wi-Fi or with mobile data.',
+  // After the room has answered once, these may also be passing: its place still taken, or a letter lost.
+  PASSING = new Set([
+    NO_PATH,
+    'The room is full. Try again when someone leaves.',
+    'No room answered. Check the ID and password, and that OQB Remote Play is open on the Switch or the computer.',
+    'Could not reach the public networks. Check your internet.',
+  ]);
+let joining = 0; // the epoch of the attempt under way; keeps the screen on meanwhile (keepAwake)
 async function joinDirect(id, password, current) {
-  const note = { state: '', local: new Set(), remote: new Set() };
+  joining = current;
+  void keepAwake();
   try {
-    await Directo.conecta({
-      id,
-      clave: password,
-      crea: (config) => newConnection(config, current, note),
-      gana: (unit) => {
-        if (current === epoch) useConnection(unit, current, note);
-        else unit.connection.close();
-      },
-      sigue: () => current === epoch,
-      anota: nxLog,
-    });
-  } catch (error) {
-    if (current !== epoch) return;
-    clear();
-    status(error.message || 'Connection failed.', pathNote(note));
+    for (let attempt = 1; ; attempt++) {
+      const note = { state: '', local: new Set(), remote: new Set() };
+      try {
+        await Directo.conecta({
+          id,
+          clave: password,
+          crea: (config) => newConnection(config, current, note),
+          gana: (unit) => {
+            if (current === epoch) useConnection(unit, current, note);
+            else unit.connection.close();
+          },
+          sigue: () => current === epoch,
+          anota: (text) => {
+            nxLog(text);
+            if (current === epoch) joinStep(text);
+          },
+        });
+        return;
+      } catch (error) {
+        if (current !== epoch) return;
+        const again = error.message === NO_PATH || (attempt > 1 && PASSING.has(error.message));
+        if (!again || attempt >= JOIN_ATTEMPTS) {
+          clear();
+          status(
+            error.message === NO_PATH
+              ? 'We tried several times and the two connections did not meet. Close the room on the Switch, open it again and try once more, or change to another Wi-Fi or mobile data.'
+              : error.message || 'Connection failed.',
+            pathNote(note),
+          );
+          return;
+        }
+        nxLog(`direct: attempt ${attempt} failed (${error.message})${pathNote(note)}`);
+        const pause = JOIN_PAUSES[attempt - 1];
+        LmgEspera.di(T('It did not connect yet. Catching our breath: {s} s'), pause / 1000);
+        LmgEspera.intento(
+          T('Next: attempt {n} of {total}')
+            .replace('{n}', attempt + 1)
+            .replace('{total}', JOIN_ATTEMPTS),
+        );
+        await new Promise((done) => setTimeout(done, pause));
+        if (current !== epoch) return;
+        LmgEspera.di(T('Looking for the room…'));
+        LmgEspera.intento(
+          T('Attempt {n} of {total}')
+            .replace('{n}', attempt + 1)
+            .replace('{total}', JOIN_ATTEMPTS),
+        );
+      }
+    }
+  } finally {
+    // a newer attempt keeps its own
+    if (joining === current) {
+      joining = 0;
+      if (el('player').hidden) releaseAwake();
+    }
   }
 }
+el('joinCancel').addEventListener('click', () => {
+  clear();
+  status('Ready');
+  applyUi();
+});
 el('joinForm').addEventListener('submit', async (event) => {
   event.preventDefault();
   clear();
@@ -1379,7 +1446,7 @@ if ('serviceWorker' in navigator && window.isSecureContext)
 // The screen stays on while the stream is open (Screen Wake Lock: iOS 16.4+, Chrome).
 let wakeLock = null;
 async function keepAwake() {
-  if (wakeLock || document.hidden || !navigator.wakeLock || el('player').hidden) return;
+  if (wakeLock || document.hidden || !navigator.wakeLock || (el('player').hidden && !joining)) return;
   try {
     const lock = await navigator.wakeLock.request('screen');
     wakeLock = lock;
@@ -1542,7 +1609,7 @@ function applyUi() {
   placeShowButton();
   refreshMenu();
   if (player) void keepAwake();
-  else releaseAwake();
+  else if (!joining) releaseAwake();
 }
 new MutationObserver(applyUi).observe(el('player'), {
   attributes: true,

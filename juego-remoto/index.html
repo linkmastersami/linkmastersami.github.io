@@ -132,6 +132,15 @@
       </main>
       <footer class="join-foot"><b>Link Master Games Juego Remoto</b><p class="based">Based on OQB Remote Play, by <a href="https://github.com/ohquebacan/NX-Remote-Play" target="_blank" rel="noopener">OH! QUÉ BACÁN</a>, and on NX Remote Play, by <a href="https://github.com/ElectroTamp/NX-Remote-Play" target="_blank" rel="noopener">ElectroTamp</a>. Modified by Link Master Games. <a href="LICENSE" target="_blank" rel="noopener">GPL-2.0 license</a>, no warranty. <a href="CAMBIOS-LMG.md" target="_blank" rel="noopener">What changed</a>.</p></footer>
     </section>
+    <section id="espera" role="dialog" aria-modal="true" aria-labelledby="esperaTitulo" hidden
+      ><div class="espera-caja"
+        ><h2 id="esperaTitulo">Connecting…</h2
+        ><canvas id="esperaLienzo" aria-hidden="true"></canvas
+        ><p id="esperaTexto"></p
+        ><p id="esperaIntento" role="status"></p
+        ><p class="espera-pista">Tap the picture to jump</p
+        ><button id="joinCancel" type="button">Cancel</button></div
+    ></section>
     <section id="player" hidden>
       <header id="topBar"
         ><i class="dot"></i><p class="live"><span id="state" role="status">Connecting</span><small
@@ -291,6 +300,7 @@
     ><script src="directo.js" defer></script
     ><script src="amigos.js" defer></script
     ><script src="chat.js" defer></script
+    ><script src="espera.js" defer></script
     ><script src="app.js" defer></script
     ><script src="escanear.js" defer></script
     ><script src="pads.js" defer></script

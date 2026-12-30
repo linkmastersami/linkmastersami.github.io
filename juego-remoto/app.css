@@ -2084,3 +2084,75 @@ body:not(.ui-hidden) #chatAviso {
     margin-top: 6px;
   }
 }
+/* ---- mientras conecta (espera.js) ---- */
+#espera {
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  display: grid;
+  overflow-y: auto;
+  padding: calc(14px + var(--inset-t)) calc(14px + var(--inset-r)) calc(14px + var(--inset-b)) calc(14px + var(--inset-l));
+  background: var(--bg);
+}
+.espera-caja {
+  width: 100%;
+  max-width: 620px;
+  margin: auto;
+  text-align: center;
+}
+.espera-caja h2 {
+  margin: 0 0 14px;
+  font: 2.5rem/1 var(--title);
+}
+.espera-caja p {
+  margin: 0;
+}
+#esperaLienzo {
+  display: block;
+  width: 100%;
+  height: clamp(110px, 34dvh, 250px);
+  border: 1.5px solid rgba(108, 196, 255, 0.45);
+  border-radius: 18px;
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+}
+#espera #esperaTexto {
+  min-height: 2.7em;
+  margin-top: 16px;
+  font-size: 1.12rem;
+  line-height: 1.35;
+}
+#esperaIntento {
+  min-height: 1.35em;
+  color: var(--lime);
+}
+.espera-caja .espera-pista {
+  margin-top: 6px;
+  color: var(--soft);
+  font-size: 0.94rem;
+}
+#joinCancel {
+  width: 100%;
+  max-width: 260px;
+  min-height: 48px;
+  margin-top: 16px;
+  border-radius: 24px;
+}
+@media (max-height: 430px) {
+  .espera-caja h2 {
+    margin-bottom: 8px;
+    font-size: 1.7rem;
+  }
+  .espera-caja .espera-pista {
+    display: none;
+  }
+  #espera #esperaTexto {
+    min-height: 1.35em;
+    margin-top: 8px;
+  }
+  #joinCancel {
+    min-height: 44px;
+    margin-top: 6px;
+  }
+}

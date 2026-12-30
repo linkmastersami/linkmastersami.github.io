@@ -31,6 +31,12 @@ Base: página publicada de OQB Remote Play 1.0.0-beta.2+oqb.9 (rama `gh-pages`, 
 - `sw.js`: clave y lista de archivos propias (se renuevan con `sella_version.py`).
 - `manifest.webmanifest` y los íconos: nombre e ícono de Link Master Games. Se quitó el logo de OQB (`app_logo.png`).
 
+## Cambios del 30 de diciembre de 2026
+
+- `app.js`, `index.html`, `app.css`, `idioma.js`: si los dos internet no logran conectarse, la página vuelve a empezar sola, hasta 3 intentos con pausas de 10 y 20 segundos; muestra en cuál va, mantiene la pantalla encendida y se puede cancelar. Un código equivocado o una sala llena en el primer intento se avisan de inmediato.
+
+- `espera.js` (nuevo), `app.js`, `index.html`, `app.css`, `idioma.js`: pantalla de espera mientras conecta, con un personaje que corre y brinca, el paso real en que va la conexión y el botón de cancelar.
+
 ## No cambiar
 
 `directo.js` usa los textos `OQB Remote Play directo 1` y `OQB-REDES 1` como parte del protocolo. No son marca: si se cambian, la página ya no encuentra la consola.
