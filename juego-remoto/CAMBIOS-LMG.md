@@ -23,6 +23,7 @@ Base: página publicada de OQB Remote Play 1.0.0-beta.2+oqb.9 (rama `gh-pages`, 
 - `lector-qr.js` (nuevo): librería `qr` 0.7.3 de Paul Miller, licencia MIT (`assets/LICENSE-QR.txt`).
 - `telefono.js`, `marco.html` y `marco.js` (nuevos), `app.js`: en un teléfono con «Sitio de escritorio» la página se muestra con el tamaño real del teléfono.
 - `index.html`, `app.css`, `idioma.js`: el escáner, la lista, la opción de guardar, el editor, sus textos en español e inglés, el nombre nuevo y los créditos a la vista.
+- `chat.js` (nuevo), `app.js`, `index.html`, `app.css`, `idioma.js`: chat con la consola por un canal propio de la misma conexión directa. Solo aparece si la consola tiene el módulo de Link Master Games.
 - `app.js`: avisa a `amigos.js` cuando se logró la conexión; cambia el título del reporte de fallas.
 - `sw.js`: clave y lista de archivos propias (se renuevan con `sella_version.py`).
 - `manifest.webmanifest` y los íconos: nombre e ícono de Link Master Games. Se quitó el logo de OQB (`app_logo.png`).

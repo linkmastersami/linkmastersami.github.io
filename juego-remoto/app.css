@@ -1900,3 +1900,172 @@ body.in-player #status.show {
     width: 260px;
   }
 }
+
+/* ---- chat (Link Master Games) ---- */
+#chatBar {
+  position: relative;
+}
+#chatCuenta {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border-radius: 10px;
+  background: var(--lime);
+  color: #0b0d02;
+  font: 700 0.75rem/20px var(--text);
+  text-align: center;
+}
+#streamCircle.chat-nuevo {
+  opacity: 1;
+}
+#streamCircle.chat-nuevo::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  right: -2px;
+  width: 14px;
+  height: 14px;
+  border: 2px solid #08060b;
+  border-radius: 50%;
+  background: var(--sky);
+}
+#chatAviso {
+  position: fixed;
+  top: calc(12px + var(--inset-t));
+  left: 50%;
+  z-index: 41;
+  display: block;
+  width: max-content;
+  max-width: min(520px, calc(100vw - 28px - var(--inset-l) - var(--inset-r)));
+  min-height: 0;
+  padding: 11px 18px;
+  border: 1.5px solid var(--sky);
+  border-radius: 18px;
+  background: rgba(8, 6, 11, 0.93);
+  color: #fff;
+  font: 500 1rem/1.35 var(--text);
+  text-align: left;
+  overflow-wrap: anywhere;
+  transform: translateX(-50%);
+  animation: chatEntra 0.25s ease-out;
+}
+/* con los botones de arriba a la vista, sobre la imagen */
+body:not(.ui-hidden) #chatAviso {
+  top: calc(76px + var(--inset-t));
+}
+#chatAviso b {
+  margin-right: 8px;
+  color: var(--sky);
+}
+@keyframes chatEntra {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -14px);
+  }
+}
+#chatHoja .sheet-card {
+  display: flex;
+  flex-direction: column;
+  width: min(520px, 100%);
+  padding: 16px;
+  overflow: hidden;
+}
+#chatHoja header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+#chatHoja h2 {
+  margin: 0;
+}
+#chatLista {
+  flex: 0 1 auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  list-style: none;
+  touch-action: pan-y;
+}
+#chatLista li {
+  width: fit-content;
+  max-width: 88%;
+  margin: 0 0 8px;
+  padding: 8px 13px;
+  border-radius: 15px;
+  background: rgba(108, 196, 255, 0.16);
+  line-height: 1.35;
+  overflow-wrap: anywhere;
+  user-select: text;
+}
+#chatLista li.mio {
+  margin-left: auto;
+  background: rgba(208, 255, 0, 0.16);
+}
+#chatLista b {
+  display: block;
+  color: var(--sky);
+  font-size: 0.8rem;
+}
+#chatLista .mio b {
+  color: var(--lime);
+}
+#chatRapidas {
+  display: flex;
+  flex: none;
+  gap: 8px;
+  margin: 8px 0 0;
+  padding-bottom: 4px;
+  overflow-x: auto;
+  touch-action: pan-x;
+}
+#chatRapidas button {
+  flex: none;
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: 20px;
+  font-size: 0.94rem;
+  white-space: nowrap;
+}
+#chatNota {
+  flex: none;
+  margin: 8px 0 0;
+}
+#chatForma {
+  display: flex;
+  flex: none;
+  gap: 10px;
+  margin-top: 10px;
+}
+#chatForma .campo {
+  flex: 1;
+  min-width: 0;
+}
+#chatForma .go {
+  flex: none;
+  border-radius: 23px;
+}
+@media (max-height: 330px) {
+  #chatHoja {
+    padding-top: 6px;
+    padding-bottom: 6px;
+  }
+  #chatHoja .sheet-card {
+    padding: 8px 12px;
+  }
+  #chatHoja header,
+  #chatVacio {
+    display: none;
+  }
+  #chatRapidas {
+    margin-top: 2px;
+  }
+  #chatForma {
+    margin-top: 6px;
+  }
+}

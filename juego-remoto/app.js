@@ -698,6 +698,7 @@ function clear() {
   el('controls').hidden = true;
   stopStats();
   homeChannel = null;
+  window.LmgChat?.fin();
   lastSeq = null;
   epoch++;
   if (ws) {
@@ -956,6 +957,7 @@ function newConnection(config, current, note) {
   };
   unit.home = home;
   unit.input = input;
+  unit.chat = window.LmgChat?.canal(connection); // chat.js
   return unit;
 }
 function showTrack(track) {
@@ -971,6 +973,7 @@ function useConnection(unit, current = epoch, note = null) {
   pc = connection;
   homeChannel = unit.home;
   input = unit.input;
+  window.LmgChat?.usa(unit.chat);
   unit.tracks.forEach(showTrack);
   const changed = () => {
     if (current !== epoch || connection !== pc) return;
@@ -1589,6 +1592,7 @@ function menuRows() {
   const rows = [],
     sharp = window.NxUpscale;
   if (!padsShown() || el('controls').hidden) rows.push({ text: 'HOME', icon: 'home', action: tapHome });
+  if (window.LmgChat?.hay()) rows.push({ text: 'Chat', icon: 'chat', action: () => window.LmgChat.abre() });
   if (canFill()) rows.push({ text: 'Fill the screen', on: ui.fill, action: toggleFill });
   if (sharp?.available) rows.push({ text: 'Sharper picture', on: sharp.mode > 0, action: () => el('upscaleToggle').click() });
   rows.push({ text: 'Sound', on: !el('video').muted, action: () => el('sound').click() });
