@@ -1,0 +1,31 @@
+# Link Master Games Juego Remoto
+
+Página para entrar desde el navegador a una Switch que tiene abierta la sala de OQB Remote Play.
+
+## Créditos
+
+- **NX Remote Play**, proyecto original, de **ElectroTamp**: https://github.com/ElectroTamp/NX-Remote-Play
+- **OQB Remote Play**, la versión en la que se basa esta página, de **OH! QUÉ BACÁN**: https://github.com/ohquebacan/NX-Remote-Play
+- **Modificaciones** de esta versión: **Link Master Games**.
+- Letras: ver `assets/FUENTES.txt` y `assets/Baloo2-OFL.txt`. Lector de QR: `assets/LICENSE-QR.txt`. Filtro FSR: `assets/LICENSE-FSR1.txt`.
+
+Es una versión independiente. No es oficial, ni la hicieron o respaldan ElectroTamp, OH! QUÉ BACÁN o Nintendo.
+
+Licencia **GNU GPL versión 2**, sin garantía. El texto completo está en `LICENSE`.
+El código completo de la página son estos mismos archivos, sin compilar ni comprimir.
+
+## Cambios del 29 de diciembre de 2026
+
+Base: página publicada de OQB Remote Play 1.0.0-beta.2+oqb.9 (rama `gh-pages`, commit `527778c`).
+
+- `amigos.js` (nuevo): lista «Mis amigos». Guarda nombre, ID y clave en el dispositivo cuando la sala contesta; se entra con un toque y se puede editar o borrar.
+- `escanear.js` (nuevo): lee el QR de la sala con la cámara o desde una foto, sin mandar la imagen a ningún lado.
+- `lector-qr.js` (nuevo): librería `qr` 0.7.3 de Paul Miller, licencia MIT (`assets/LICENSE-QR.txt`).
+- `index.html`, `app.css`, `idioma.js`: el escáner, la lista, la opción de guardar, el editor, sus textos en español e inglés, el nombre nuevo y los créditos a la vista.
+- `app.js`: avisa a `amigos.js` cuando se logró la conexión; cambia el título del reporte de fallas.
+- `sw.js`: clave y lista de archivos propias (se renuevan con `sella_version.py`).
+- `manifest.webmanifest` y los íconos: nombre e ícono de Link Master Games. Se quitó el logo de OQB (`app_logo.png`).
+
+## No cambiar
+
+`directo.js` usa los textos `OQB Remote Play directo 1` y `OQB-REDES 1` como parte del protocolo. No son marca: si se cambian, la página ya no encuentra la consola.
