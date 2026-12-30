@@ -686,6 +686,10 @@ body.fill video,
 body.fill #home {
   object-fit: cover;
 }
+body.stretch video,
+body.stretch #home {
+  object-fit: fill;
+}
 #viewport canvas {
   position: absolute;
   pointer-events: none;
@@ -1203,6 +1207,17 @@ body.ui-hidden.stream-menu #controls {
   #streamMenu .opt {
     min-height: min(48px, calc((100dvh - 34px) / 8)); /* its eight rows fit without scrolling */
     padding-block: 2px;
+  }
+  #streamMenu.two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    width: min(540px, calc(100vw - 16px));
+  }
+  #streamMenu.two .opt {
+    min-height: min(48px, calc((100dvh - 34px) / 6));
+  }
+  #streamMenu.two .opt:nth-child(2) {
+    border-top: 0;
   }
 }
 /* ---- arranging the on-screen buttons (pads.js) ---- */

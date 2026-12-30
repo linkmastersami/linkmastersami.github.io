@@ -266,7 +266,7 @@ void FsrRcasInputF(inout AF1 r,inout AF1 g,inout AF1 b){}
     resizeObserver.observe(viewport);
   }
   // the canvas covers exactly the part of the viewport the video itself occupies (object-fit: contain, or cover with
-  // "Fill the screen")
+  // "Fill the screen"), or all of it with "Stretch the picture"
   function layout() {
     if (!canvas || !video.videoWidth) return;
     const bw = viewport.clientWidth,
@@ -277,6 +277,10 @@ void FsrRcasInputF(inout AF1 r,inout AF1 g,inout AF1 b){}
     if (document.body.classList.contains('fill') ? h < bh : h > bh) {
       h = bh;
       w = bh * ar;
+    }
+    if (document.body.classList.contains('stretch')) {
+      w = bw;
+      h = bh;
     }
     const dpr = Math.min(window.devicePixelRatio || 1, 3);
     canvas.style.width = w + 'px';

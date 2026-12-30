@@ -26,6 +26,7 @@ Base: página publicada de OQB Remote Play 1.0.0-beta.2+oqb.9 (rama `gh-pages`, 
 - `chat.js` (nuevo), `app.js`, `index.html`, `app.css`, `idioma.js`: chat con la consola por un canal propio de la misma conexión directa. Solo aparece si la consola tiene el módulo de Link Master Games.
 - `app.js`, `index.html`, `idioma.js`: el sonido empieza encendido en cada partida; «Buscar actualizaciones» revisa e instala la versión publicada de esta página, no la del proyecto original.
 - `upscale.js`: la imagen más nítida empieza encendida con el filtro ligero; se recuerda si se apaga.
+- `app.js`, `upscale.js`, `index.html`, `app.css`, `idioma.js`: al conectar, el teléfono se pone solo en horizontal y la imagen se estira a la pantalla sin recortarse; las dos cosas se pueden apagar.
 - `app.js`: avisa a `amigos.js` cuando se logró la conexión; cambia el título del reporte de fallas.
 - `sw.js`: clave y lista de archivos propias (se renuevan con `sella_version.py`).
 - `manifest.webmanifest` y los íconos: nombre e ícono de Link Master Games. Se quitó el logo de OQB (`app_logo.png`).

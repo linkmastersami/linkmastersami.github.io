@@ -61,7 +61,7 @@ async function exportLogs() {
 }
 // Update check (Link Master Games): this page against the published one. Both are known by the key in sw.js, which changes with
 // every file of the page; sella_version.py writes it here too.
-const LMG_PAGINA = 'd8403f9af63b';
+const LMG_PAGINA = '6b613809bb7c';
 const updateCache = 'lmg-remoto-';
 let updateRunning = false,
   updateFound = '';
@@ -520,8 +520,9 @@ document.querySelectorAll('#controls .stick').forEach((base) => {
 });
 function touchPoint(event) {
   const rect = el('viewport').getBoundingClientRect(),
-    width = (fillingScreen() ? Math.max : Math.min)(rect.width, (rect.height * 16) / 9),
-    height = (width * 9) / 16;
+    stretched = document.body.classList.contains('stretch'),
+    width = stretched ? rect.width : (fillingScreen() ? Math.max : Math.min)(rect.width, (rect.height * 16) / 9),
+    height = stretched ? rect.height : (width * 9) / 16;
   const x = event.clientX - rect.left - (rect.width - width) / 2,
     y = event.clientY - rect.top - (rect.height - height) / 2;
   if (x < 0 || y < 0 || x >= width || y >= height) return null;
@@ -1030,6 +1031,8 @@ el('joinForm').addEventListener('submit', async (event) => {
   try {
     if (!/^[A-Z0-9]{5}$/.test(id) || (!token && !/^[A-Z0-9]{5}$/.test(password)))
       throw new Error('Enter the five-character ID and password.');
+    // The tap that joins is what lets the browser go full screen; the phone turns when the game appears (goSideways).
+    if (ui.landscape && touchDevice() && !fullscreenElement()) requestPageFullscreen(false);
     if (typeof Directo !== 'undefined') return await joinDirect(id, password, current);
     const response = await fetch('/v1/rtc/session', {
       method: 'POST',
@@ -1219,13 +1222,49 @@ function requestPageFullscreen(lockLandscape) {
   Promise.resolve(request.call(page))
     .then(() => {
       enteredFullscreen = true;
+      if (!inPlayer() && !el('connect').disabled) return exitFullscreen(); // the connection ended meanwhile
+      if (wantsSideways()) return goSideways();
       try {
         if (lockLandscape) outerWindow.screen.orientation?.lock?.('landscape')?.catch(() => {});
       } catch {}
     })
     .catch(() => (restoreUiOnExit = false));
 }
+// "Landscape on connect": a phone held upright turns sideways by itself when the game appears, even with its rotation locked.
+// Once per game: whoever leaves full screen stays upright.
+let turned = false;
+const upright = () => {
+  const type = outerWindow.screen.orientation?.type;
+  return type ? type.startsWith('portrait') : portraitMq.matches;
+};
+const canTurn = () => canFullscreen() && !!outerWindow.screen.orientation?.lock;
+const wantsSideways = () => ui.landscape && touchDevice() && inPlayer() && !turned && upright();
+function goSideways() {
+  if (!canTurn()) {
+    // iPhone: a web page cannot turn it
+    turned = true;
+    hint('Turn the phone sideways to see it bigger');
+    return;
+  }
+  if (!fullscreenElement()) {
+    hint('Tap the screen to play sideways'); // joined without a fresh tap (a link, the QR camera)
+    return;
+  }
+  turned = true;
+  outerWindow.screen.orientation.lock('landscape').then(
+    () => {
+      if (!inPlayer() || !fullscreenElement()) return;
+      restoreUiOnExit = true;
+      ui.hidden = true;
+      applyUi();
+    },
+    () => {
+      if (inPlayer()) hint('Turn the phone sideways to see it bigger');
+    },
+  );
+}
 function enterFullscreen() {
+  turned = true;
   if (fullscreenElement() && ui.hidden) {
     exitFullscreen();
     return;
@@ -1270,8 +1309,10 @@ function hintFullscreen() {
 }
 document.addEventListener(
   'pointerup',
-  () => {
-    if (!wantsFullscreen()) return;
+  (event) => {
+    const sideways =
+      wantsSideways() && canTurn() && !fullscreenElement() && !event.target.closest?.('#disconnect, #fullscreen, #landscapeToggle');
+    if (!sideways && !wantsFullscreen()) return;
     el('fsHint').hidden = true;
     requestPageFullscreen(false);
   },
@@ -1283,6 +1324,7 @@ function fullscreenChanged() {
     return;
   }
   el('fsHint').hidden = true;
+  if (inPlayer()) turned = true;
   try {
     outerWindow.screen.orientation?.unlock?.();
   } catch {}
@@ -1387,7 +1429,10 @@ const ui = {
   hidden: false,
   streamer: prefs.get('streamer', '0') === '1',
   menu: prefs.get('menu', '1') === '1',
-  fill: prefs.get('fill', '0') === '1',
+  // The picture takes the shape of the phone's screen, unless "Fill the screen" (trimmed edges) is chosen instead.
+  stretch: prefs.get('lmgStretch', touchDevice() ? '1' : '0') === '1',
+  fill: prefs.get('fill', '0') === '1' && prefs.get('lmgStretch', '') === '0',
+  landscape: prefs.get('lmgLandscape', '1') === '1',
   padsAnyway: false, // on-screen buttons asked for while a gamepad is connected
   pads: prefs.get('pads', '') === '' ? touchDevice() : prefs.get('pads', '0') === '1',
   rotate: prefs.get('rotate', '1') === '1',
@@ -1418,12 +1463,27 @@ function canFill() {
   return shape > 0.74 && shape < 1.4 && Math.abs(shape - 1) > 0.01;
 }
 const fillingScreen = () => document.body.classList.contains('fill');
+// Stretching shows the whole picture; it is only left out upright, where it would look absurdly tall.
+const canStretch = () => window.innerWidth / window.innerHeight > 1.3;
 function applyFill() {
-  document.body.classList.toggle('fill', ui.fill && ui.hidden && inPlayer() && canFill());
+  const alone = ui.hidden && inPlayer();
+  document.body.classList.toggle('stretch', ui.stretch && alone && canStretch());
+  document.body.classList.toggle('fill', ui.fill && alone && canFill());
   window.NxUpscale?.layout();
 }
 function toggleFill() {
   ui.fill = !ui.fill;
+  if (ui.fill) ui.stretch = false;
+  applyUi();
+}
+function toggleStretch() {
+  ui.stretch = !ui.stretch;
+  if (ui.stretch) ui.fill = false;
+  applyUi();
+}
+function toggleLandscape() {
+  ui.landscape = !ui.landscape;
+  if (!ui.landscape) el('fsHint').hidden = true;
   applyUi();
 }
 function applyUi() {
@@ -1434,12 +1494,17 @@ function applyUi() {
     ui.hidden = false;
     restoreUiOnExit = false;
     el('fsHint').hidden = true;
-    if (wasPlayer && fullscreenElement()) exitFullscreen();
+    // also when the connection failed after "Landscape on connect" had started full screen
+    if (fullscreenElement() && (wasPlayer || (enteredFullscreen && !el('connect').disabled))) exitFullscreen();
   }
   if (player && !wasPlayer && compactMq.matches) ui.menu = false;
-  if (player && !wasPlayer && ui.rotate && rotateMq.matches) {
+  if (player && !wasPlayer && (ui.rotate || ui.landscape) && rotateMq.matches) {
     ui.hidden = true;
     hintFullscreen();
+  }
+  if (player && !wasPlayer) {
+    turned = false;
+    if (wantsSideways()) goSideways();
   }
   wasPlayer = player;
   body.classList.toggle('in-player', player);
@@ -1460,10 +1525,17 @@ function applyUi() {
   el('padsToggle').querySelector('em').textContent = T(padsShown() ? 'On' : 'Off');
   el('rotateToggle').setAttribute('aria-checked', ui.rotate);
   el('fillToggle').setAttribute('aria-checked', ui.fill);
+  el('stretchToggle').setAttribute('aria-checked', ui.stretch);
+  for (const id of ['landscapeToggle', 'landscapeJoin']) {
+    el(id).setAttribute('aria-checked', ui.landscape);
+    el(id).hidden = !touchDevice();
+  }
   el('menu').setAttribute('aria-expanded', ui.menu);
   prefs.set('streamer', ui.streamer ? 1 : 0);
   if (!compactMq.matches) prefs.set('menu', ui.menu ? 1 : 0);
   prefs.set('fill', ui.fill ? 1 : 0);
+  prefs.set('lmgStretch', ui.stretch ? 1 : 0);
+  prefs.set('lmgLandscape', ui.landscape ? 1 : 0);
   prefs.set('pads', ui.pads ? 1 : 0);
   prefs.set('rotate', ui.rotate ? 1 : 0);
   window.NxPads?.sync();
@@ -1488,6 +1560,8 @@ el('streamerJoin').addEventListener('click', () => {
 });
 el('padsToggle').addEventListener('click', togglePads);
 el('fillToggle').addEventListener('click', toggleFill);
+el('stretchToggle').addEventListener('click', toggleStretch);
+for (const id of ['landscapeToggle', 'landscapeJoin']) el(id).addEventListener('click', toggleLandscape);
 el('configureRow').addEventListener('click', configureController);
 function configureController() {
   if (el('controller-configure').disabled) status('Press a controller button first.');
@@ -1505,6 +1579,7 @@ el('rotateToggle').addEventListener('click', () => {
 rotateMq.addEventListener('change', () => {
   fullscreenDeclined = false;
   if (!inPlayer() || !ui.rotate || !rotateMq.matches) return;
+  el('fsHint').hidden = true;
   if (!ui.hidden) {
     ui.hidden = true;
     applyUi();
@@ -1596,6 +1671,7 @@ function menuRows() {
     sharp = window.NxUpscale;
   if (!padsShown() || el('controls').hidden) rows.push({ text: 'HOME', icon: 'home', action: tapHome });
   if (window.LmgChat?.hay()) rows.push({ text: 'Chat', icon: 'chat', action: () => window.LmgChat.abre() });
+  if (canStretch()) rows.push({ text: 'Stretch the picture', on: ui.stretch, action: toggleStretch });
   if (canFill()) rows.push({ text: 'Fill the screen', on: ui.fill, action: toggleFill });
   if (sharp?.available) rows.push({ text: 'Sharper picture', on: sharp.mode > 0, action: () => el('upscaleToggle').click() });
   rows.push({ text: 'Sound', on: !el('video').muted, action: () => el('sound').click() });
@@ -1666,6 +1742,7 @@ function fillMenu() {
     menu.append(row);
     if (text === focused) row.focus();
   }
+  menu.classList.toggle('two', phoneLandscape() && menu.children.length > 8); // too many rows for a phone on its side
 }
 function refreshMenu() {
   if (el('streamMenu').hidden) return;
