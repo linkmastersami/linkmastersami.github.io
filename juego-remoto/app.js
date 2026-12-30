@@ -1190,8 +1190,11 @@ const standalone = () =>
 const iosDevice = () =>
   /iPhone|iPad|iPod/.test(navigator.userAgent) ||
   (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-const fullscreenElement = () => document.fullscreenElement || document.webkitFullscreenElement;
-const canFullscreen = () => !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+// Inside marco.html (telefono.js) the outer page is the one that goes full screen, so that the phone's real size is kept.
+const outerWindow = window.frameElement ? window.parent : window,
+  outerPage = outerWindow.document;
+const fullscreenElement = () => outerPage.fullscreenElement || outerPage.webkitFullscreenElement;
+const canFullscreen = () => !!(outerPage.documentElement.requestFullscreen || outerPage.documentElement.webkitRequestFullscreen);
 let enteredFullscreen = false, // the page is in browser full screen because we asked
   restoreUiOnExit = false, // the Fullscreen button hid a visible interface: bring it back when full screen ends
   fullscreenDeclined = false; // the user left full screen in landscape: do not start it again until the phone is turned
@@ -1200,18 +1203,18 @@ let enteredFullscreen = false, // the page is in browser full screen because we 
 // outside it, so the pads and the circle menu would vanish. iPhone Safari has no element full screen and the video's own player
 // replaces the page, so it only gets the first part; its bars go away when the page is opened from the Home Screen.
 function exitFullscreen() {
-  (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  (outerPage.exitFullscreen || outerPage.webkitExitFullscreen)?.call(outerPage);
 }
 // Must run inside a tap or click. lockLandscape turns a phone held upright sideways; after a rotation it stays free to turn back.
 function requestPageFullscreen(lockLandscape) {
-  const page = document.documentElement,
+  const page = outerPage.documentElement,
     request = page.requestFullscreen || page.webkitRequestFullscreen;
   if (!request) return;
   Promise.resolve(request.call(page))
     .then(() => {
       enteredFullscreen = true;
       try {
-        if (lockLandscape) screen.orientation?.lock?.('landscape')?.catch(() => {});
+        if (lockLandscape) outerWindow.screen.orientation?.lock?.('landscape')?.catch(() => {});
       } catch {}
     })
     .catch(() => (restoreUiOnExit = false));
@@ -1275,7 +1278,7 @@ function fullscreenChanged() {
   }
   el('fsHint').hidden = true;
   try {
-    screen.orientation?.unlock?.();
+    outerWindow.screen.orientation?.unlock?.();
   } catch {}
   if (!enteredFullscreen) return;
   enteredFullscreen = false;
@@ -1285,8 +1288,8 @@ function fullscreenChanged() {
   ui.hidden = false;
   applyUi();
 }
-document.addEventListener('fullscreenchange', fullscreenChanged);
-document.addEventListener('webkitfullscreenchange', fullscreenChanged);
+outerPage.addEventListener('fullscreenchange', fullscreenChanged);
+outerPage.addEventListener('webkitfullscreenchange', fullscreenChanged);
 let installPrompt = null;
 function showInstall() {
   const can = (!!installPrompt || iosDevice()) && !standalone(); // iOS never offers an install prompt: the button explains the Share menu steps
@@ -1297,12 +1300,12 @@ function showInstall() {
       Object.assign(document.createElement('small'), { textContent: T('It opens in its own window') }),
     );
 }
-window.addEventListener('beforeinstallprompt', (event) => {
+outerWindow.addEventListener('beforeinstallprompt', (event) => {
   event.preventDefault();
   installPrompt = event;
   showInstall();
 });
-window.addEventListener('appinstalled', () => {
+outerWindow.addEventListener('appinstalled', () => {
   installPrompt = null;
   showInstall();
 });

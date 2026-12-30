@@ -21,6 +21,7 @@ Base: página publicada de OQB Remote Play 1.0.0-beta.2+oqb.9 (rama `gh-pages`, 
 - `amigos.js` (nuevo): lista «Mis amigos». Guarda nombre, ID y clave en el dispositivo cuando la sala contesta; se entra con un toque y se puede editar o borrar.
 - `escanear.js` (nuevo): lee el QR de la sala con la cámara o desde una foto, sin mandar la imagen a ningún lado.
 - `lector-qr.js` (nuevo): librería `qr` 0.7.3 de Paul Miller, licencia MIT (`assets/LICENSE-QR.txt`).
+- `telefono.js`, `marco.html` y `marco.js` (nuevos), `app.js`: en un teléfono con «Sitio de escritorio» la página se muestra con el tamaño real del teléfono.
 - `index.html`, `app.css`, `idioma.js`: el escáner, la lista, la opción de guardar, el editor, sus textos en español e inglés, el nombre nuevo y los créditos a la vista.
 - `app.js`: avisa a `amigos.js` cuando se logró la conexión; cambia el título del reporte de fallas.
 - `sw.js`: clave y lista de archivos propias (se renuevan con `sella_version.py`).

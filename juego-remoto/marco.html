@@ -1,0 +1,39 @@
+<!doctype html>
+<!-- Copyright (C) 2026 Link Master Games. Parte de Link Master Games Juego Remoto, GPL-2.0 (ver LICENSE). Ver telefono.js. -->
+<html lang="es" data-marco>
+  <head>
+    <meta charset="utf-8" />
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'" />
+    <meta name="robots" content="noindex" />
+    <meta name="referrer" content="no-referrer" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="theme-color" content="#08060b" />
+    <title>Link Master Games Juego Remoto</title>
+    <link rel="manifest" href="manifest.webmanifest" />
+    <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+    <style>
+      html,
+      body {
+        margin: 0;
+        overflow: hidden;
+        background: #08060b;
+        overscroll-behavior: none;
+      }
+      #hoja {
+        position: fixed;
+        inset: 0;
+        overflow: hidden;
+      }
+      iframe {
+        display: block;
+        border: 0;
+        transform-origin: 0 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="hoja"></div>
+    <script src="telefono.js"></script>
+    <script src="marco.js"></script>
+  </body>
+</html>

@@ -1,7 +1,7 @@
 // Modified by Link Master Games on 29 December 2026 for Link Master Games Juego Remoto; see CAMBIOS-LMG.md.
 'use strict';
 // Keeps the whole page on the phone, so it opens even when its address does not answer. A new version replaces it all at once.
-const CACHE = 'lmg-remoto-1c84ee29c00e';
+const CACHE = 'lmg-remoto-0020cb97c249';
 const FILES = [
   './',
   'amigos.js',
@@ -25,7 +25,10 @@ const FILES = [
   'index.html',
   'lector-qr.js',
   'manifest.webmanifest',
+  'marco.html',
+  'marco.js',
   'pads.js',
+  'telefono.js',
   'upscale.js',
 ];
 self.addEventListener('install', (event) =>
