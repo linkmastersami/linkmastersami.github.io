@@ -140,7 +140,7 @@
           ><svg class="ic" aria-hidden="true"><use href="#i-menu" /></svg><span class="lbl">Menu</span></button
       ></header>
       <div id="viewport"
-        ><video id="video" autoplay playsinline muted></video
+        ><video id="video" autoplay playsinline></video
         ><img id="home" alt="Switch screen" hidden /><p id="waiting">Waiting for the picture…</p
         ><pre id="stats" aria-live="off"></pre><span id="fpsPill">– FPS</span></div
       >
@@ -165,7 +165,7 @@
           ><summary class="opt"><span>More options<small>Updates and more information</small></span><svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></summary>
           <button id="lightToggle" type="button" class="opt" role="switch" aria-checked="false"><span>Lighter sharpening<small>Try it if the picture stutters</small></span><i class="tog"></i></button>
           <button id="install" type="button" class="opt" hidden><span>Install as an app</span><svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></button>
-          <button id="updateCheck" type="button" class="opt" title="Asks GitHub whether a newer release is out"><span>Check for updates</span><em data-update-status>Not checked</em></button>
+          <button id="updateCheck" type="button" class="opt" title="Looks for a newer version of this page"><span>Check for updates</span><em data-update-status>Not checked</em></button>
           <a class="opt" href="https://github.com/ohquebacan/NX-Remote-Play/releases" target="_blank" rel="noopener"><span>Original project versions</span><svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></a>
           <button id="exportLogs" type="button" class="opt" title="Saves this page's log as a text file to send with a problem report"><span>Export logs</span><svg class="ic" aria-hidden="true"><use href="#i-go" /></svg></button>
           <p class="based">Based on OQB Remote Play, by <a href="https://github.com/ohquebacan/NX-Remote-Play" target="_blank" rel="noopener">OH! QUÉ BACÁN</a>, and on NX Remote Play, by <a href="https://github.com/ElectroTamp/NX-Remote-Play" target="_blank" rel="noopener">ElectroTamp</a>. Modified by Link Master Games. <a href="LICENSE" target="_blank" rel="noopener">GPL-2.0 license</a>, no warranty. <a href="CAMBIOS-LMG.md" target="_blank" rel="noopener">What changed</a>.</p>
@@ -269,7 +269,7 @@
     <div id="updateDialog" class="sheet" role="dialog" aria-modal="true" aria-labelledby="updateTitle" hidden
       ><div class="sheet-card small"
         ><h2 id="updateTitle">Update available</h2><p id="updateText"></p
-        ><nav><a id="updateOpen" class="go" href="https://github.com/ohquebacan/NX-Remote-Play/releases" target="_blank" rel="noopener">Open releases page</a
+        ><nav><button id="updateOpen" type="button" class="go">Update now</button
           ><button id="updateLater" type="button">Later</button></nav></div
     ></div>
     <div id="fsHelp" class="sheet" role="dialog" aria-modal="true" aria-labelledby="fsHelpTitle" hidden

@@ -1,10 +1,11 @@
 // Modified by OH! QUÉ BACÁN (https://github.com/ohquebacan) in December 2026 for OQB Remote Play; see CAMBIOS-OQB.md.
+// Modified by Link Master Games (https://github.com/linkmastersami) on 29 December 2026: on by default, with the lighter filter; see CAMBIOS-LMG.md.
 'use strict';
 // Picture upscaling in the browser. The Switch sends 1280x720; when the picture is shown larger than that, the browser stretches it with
 // plain bilinear filtering. With this on (menu: "Picture upscaling"), each decoded video frame is drawn on a WebGL canvas over the video:
 //   FSR   = AMD FidelityFX Super Resolution 1 (EASU edge-adaptive upscale, then RCAS sharpening; needs WebGL 2; fsr.js holds AMD's shader text)
 //   Cubic = a lighter Catmull-Rom filter with a little sharpening (WebGL 1; also used when FSR cannot start)
-// Nothing is added to the stream. Off by default (menu: "Lighter sharpening" = Cubic); any problem (no WebGL, no per-frame callback, lost context) puts the plain video back.
+// Nothing is added to the stream. On by default with Cubic (menu: "Lighter sharpening"); any problem (no WebGL, no per-frame callback, lost context) puts the plain video back.
 (function () {
   const el = (id) => document.getElementById(id);
   const prefs = {
@@ -22,8 +23,8 @@
       } catch {}
     },
   };
-  let mode = Math.min(2, Math.max(0, parseInt(prefs.get('upscale', '0'), 10) || 0)),
-    light = mode === 2 || prefs.get('upscaleLight', '0') === '1'; // the lighter filter instead of FSR
+  let mode = Math.min(2, Math.max(0, parseInt(prefs.get('lmgUpscale', '2'), 10) || 0)),
+    light = mode === 2 || prefs.get('lmgUpscaleLight', '1') === '1'; // the lighter filter instead of FSR
   let canvas = null,
     gl = null,
     kind = '',
@@ -433,13 +434,13 @@ void FsrRcasInputF(inout AF1 r,inout AF1 g,inout AF1 b){}
   function choose(next) {
     if (!supported || failed) return;
     mode = next;
-    prefs.set('upscale', mode);
+    prefs.set('lmgUpscale', mode);
     apply();
   }
   el('upscaleToggle').addEventListener('click', () => choose(mode ? 0 : light ? 2 : 1));
   el('lightToggle').addEventListener('click', () => {
     light = !light;
-    prefs.set('upscaleLight', light ? 1 : 0);
+    prefs.set('lmgUpscaleLight', light ? 1 : 0);
     choose(mode && (light ? 2 : 1));
   });
   render();
@@ -456,7 +457,7 @@ void FsrRcasInputF(inout AF1 r,inout AF1 g,inout AF1 b){}
     },
     set mode(v) {
       mode = Math.min(2, Math.max(0, v | 0));
-      prefs.set('upscale', mode);
+      prefs.set('lmgUpscale', mode);
       apply();
     },
     get kind() {

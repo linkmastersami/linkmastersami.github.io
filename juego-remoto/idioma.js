@@ -124,7 +124,10 @@ const NX_TEXTS = {
   'Could not check': 'No se pudo revisar',
   'Not checked': 'Sin revisar',
   'Update available': 'Hay una versión nueva',
-  'Open releases page': 'Ver la versión nueva',
+  'Update now': 'Actualizar ahora',
+  'Updating...': 'Actualizando…',
+  'It installs in a moment. Your friends and settings stay.': 'Se instala en un momento. Tus amigos y ajustes se quedan.',
+  'Could not update. Check your internet and try again.': 'No se pudo actualizar. Revisa tu internet y prueba otra vez.',
   Later: 'Después',
   // stream page
   'Hide UI': 'Ocultar',
@@ -164,7 +167,7 @@ const NX_TEXTS = {
   'Tap anywhere for full screen': 'Toca la pantalla para verla completa',
   'Draws the picture with a sharper enlarging filter when it is shown larger than 1280x720': 'Mejora la imagen cuando se ve más grande que 1280x720',
   "What your controller's buttons do on the Switch": 'Qué hace cada botón de tu control en la Switch',
-  'Asks GitHub whether a newer release is out': 'Revisa si ya salió una versión nueva',
+  'Looks for a newer version of this page': 'Revisa si ya salió una versión nueva de esta página',
   "Saves this page's log as a text file to send with a problem report": 'Guarda un archivo de texto para contar una falla',
   Off: 'No',
   On: 'Sí',
@@ -253,10 +256,6 @@ const NX_TEXTS = {
 function T(text) {
   if (!NX_ES) return text;
   if (Object.hasOwn(NX_TEXTS, text)) return NX_TEXTS[text];
-  const update = /^Update available: (.+)$/.exec(text);
-  if (update) return 'El original ya va en: ' + update[1];
-  const version = /^Version (\S+) is out\. This page is (\S+)\.$/.exec(text);
-  if (version) return `El proyecto original sacó la ${version[1]}. Esta página se basa en la ${version[2]}.`;
   return text;
 }
 // The page itself: every text, hint and label already in it.

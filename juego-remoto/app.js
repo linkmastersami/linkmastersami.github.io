@@ -59,83 +59,65 @@ async function exportLogs() {
   setTimeout(() => URL.revokeObjectURL(link.href), 10000);
   nxLog('log downloaded');
 }
-// Update check: asks GitHub for the newest published release and compares its tag with this page's version.
-// The desktop app, the Android app and the Switch app make the same check (COMPATIBILITY.md "Update check").
-const NX_WEB_VERSION = '1.0.0-beta.2+oqb.9'; // "+oqb.N": edition of the OH! QUE BACAN fork; raise it with every release
-const NX_RELEASES_API = 'https://api.github.com/repos/ohquebacan/NX-Remote-Play/releases?per_page=10';
+// Update check (Link Master Games): this page against the published one. Both are known by the key in sw.js, which changes with
+// every file of the page; sella_version.py writes it here too.
+const LMG_PAGINA = 'd8403f9af63b';
+const updateCache = 'lmg-remoto-';
 let updateRunning = false,
-  updateAnnounced = false;
-function parseVersion(text) {
-  let s = String(text).trim().replace(/^[vV]/, '').split('+')[0];
-  let pre = [];
-  const dash = s.indexOf('-');
-  if (dash >= 0) {
-    pre = s.slice(dash + 1).split('.');
-    s = s.slice(0, dash);
-  }
-  const core = s.split('.');
-  if (core.length !== 3 || !core.every((p) => /^\d+$/.test(p)) || pre.some((p) => p === '')) return null;
-  return { core: core.map(Number), pre };
-}
-// Semantic version order: 1 newer, -1 older, 0 equal, null when either side is not a version.
-function compareVersions(a, b) {
-  const x = parseVersion(a),
-    y = parseVersion(b);
-  if (!x || !y) return null;
-  for (let i = 0; i < 3; i++) if (x.core[i] !== y.core[i]) return x.core[i] > y.core[i] ? 1 : -1;
-  if (!x.pre.length || !y.pre.length) return x.pre.length === y.pre.length ? 0 : x.pre.length ? -1 : 1;
-  for (let i = 0; i < Math.min(x.pre.length, y.pre.length); i++) {
-    const p = x.pre[i],
-      q = y.pre[i],
-      np = /^\d+$/.test(p),
-      nq = /^\d+$/.test(q);
-    if (p === q) continue;
-    if (np && nq) return Number(p) > Number(q) ? 1 : -1;
-    if (np || nq) return np ? -1 : 1;
-    return p > q ? 1 : -1;
-  }
-  return Math.sign(x.pre.length - y.pre.length);
-}
-// Version order first; with the same version, the higher edition of this fork is the newer one.
-function isNewer(a, b) {
-  const order = compareVersions(a, b),
-    edition = (tag) => Number((/\+oqb\.(\d+)$/.exec(tag) || [])[1] || 0);
-  return order > 0 || (order === 0 && edition(a) > edition(b));
-}
+  updateFound = '';
 function showUpdateState(text) {
   for (const node of document.querySelectorAll('[data-update-status]')) node.textContent = T(text);
 }
-async function checkForUpdates() {
+async function publishedPage() {
+  const response = await fetch('sw.js?ahora=' + Date.now(), { cache: 'no-store' });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  const key = /const CACHE = 'lmg-remoto-([0-9a-f]{12})';/.exec(await response.text());
+  if (!key) throw new Error('no version in the answer');
+  return key[1];
+}
+async function checkForUpdates(event) {
   if (updateRunning) return;
   updateRunning = true;
   showUpdateState('Checking...');
   try {
-    const response = await fetch(NX_RELEASES_API, { headers: { Accept: 'application/vnd.github+json' }, cache: 'no-store' });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    let newest = '';
-    for (const release of await response.json()) {
-      const tag = release && !release.draft ? String(release.tag_name || '') : '';
-      if (compareVersions(tag, '0.0.0') !== null && (!newest || isNewer(tag, newest))) newest = tag;
-    }
-    if (newest && isNewer(newest, NX_WEB_VERSION)) {
-      const version = newest.replace(/^[vV]/, '');
-      showUpdateState(`Update available: ${version}`);
-      nxLog(`update check: ${version} is available`);
-      if (!updateAnnounced && el('player').hidden) {
-        updateAnnounced = true;
-        el('updateText').textContent = T(`Version ${version} is out. This page is ${NX_WEB_VERSION}.`);
-        el('updateDialog').hidden = false;
-        el('updateOpen').focus();
-      }
-    } else {
-      showUpdateState('Up to date');
-      nxLog('update check: up to date');
+    const published = await publishedPage();
+    updateFound = published === LMG_PAGINA ? '' : published;
+    showUpdateState(updateFound ? 'Update available' : 'Up to date');
+    nxLog(`update check: ${updateFound ? updateFound + ' is available' : 'up to date'}`);
+    // Never in the middle of a game, and by itself only once for each version.
+    if (updateFound && el('player').hidden && (event || sessionStorage.getItem('lmg-remoto-aviso') !== updateFound)) {
+      sessionStorage.setItem('lmg-remoto-aviso', updateFound);
+      el('updateText').textContent = T('It installs in a moment. Your friends and settings stay.');
+      el('updateDialog').hidden = false;
+      el('updateOpen').focus();
     }
   } catch (error) {
     showUpdateState('Could not check');
     nxLog(`update check failed: ${error && error.message ? error.message : error}`);
   } finally {
     updateRunning = false;
+  }
+}
+// The service worker (sw.js) downloads the whole new page and takes the old one's place; then this one opens it.
+async function installUpdate() {
+  const button = el('updateOpen');
+  button.disabled = true;
+  el('updateText').textContent = T('Updating...');
+  try {
+    const worker = await navigator.serviceWorker?.getRegistration();
+    if (worker) {
+      await worker.update();
+      const limit = Date.now() + 30000;
+      while (worker.installing || worker.waiting || worker.active?.state !== 'activated' || !(await caches.has(updateCache + updateFound))) {
+        if (Date.now() > limit) throw new Error('the new page did not finish downloading');
+        await new Promise((done) => setTimeout(done, 200));
+      }
+    }
+    outerWindow.location.reload();
+  } catch (error) {
+    nxLog(`update failed: ${error && error.message ? error.message : error}`);
+    el('updateText').textContent = T('Could not update. Check your internet and try again.');
+    button.disabled = false;
   }
 }
 // A shared link fills the session ID only. Passwords stay out of URLs/history.
@@ -731,7 +713,7 @@ function clear() {
   el('join').hidden = false;
   el('player').hidden = true;
   el('connect').disabled = false;
-  el('video').muted = true;
+  el('video').muted = false; // every game starts with its sound on
   soundLabel();
 }
 // Joined with the code: no server tells the computer that this page left.
@@ -964,10 +946,28 @@ function showTrack(track) {
   const stream = el('video').srcObject || new MediaStream();
   stream.addTrack(track);
   el('video').srcObject = stream;
-  el('video')
-    .play()
-    .catch(() => {});
+  startVideo();
 }
+// The sound starts on. A browser that asks for a tap first shows the picture without it, and the next tap turns it on.
+let soundOnTap = false;
+function startVideo() {
+  const video = el('video');
+  video.play().catch((error) => {
+    if (error.name !== 'NotAllowedError' || video.muted) return;
+    video.muted = true;
+    soundOnTap = true;
+    soundLabel();
+    video.play().catch(() => {});
+  });
+}
+document.addEventListener('click', (event) => {
+  if (!soundOnTap || el('player').hidden) return;
+  soundOnTap = false;
+  if (event.target.closest?.('#sound, #soundBar')) return; // that button does it
+  el('video').muted = false;
+  soundLabel();
+  startVideo();
+}, true);
 function useConnection(unit, current = epoch, note = null) {
   const connection = unit.connection;
   pc = connection;
@@ -1149,11 +1149,13 @@ el('joinForm').addEventListener('submit', async (event) => {
 el('exportLogs').addEventListener('click', exportLogs);
 el('updateJoin').addEventListener('click', checkForUpdates);
 el('updateCheck').addEventListener('click', checkForUpdates);
-for (const id of ['updateOpen', 'updateLater']) el(id).addEventListener('click', () => (el('updateDialog').hidden = true));
+el('updateOpen').addEventListener('click', installUpdate);
+el('updateLater').addEventListener('click', () => (el('updateDialog').hidden = true));
 el('updateDialog').addEventListener('keydown', (event) => {
   if (event.key === 'Escape') el('updateDialog').hidden = true;
 });
 checkForUpdates();
+soundLabel();
 el('exportLogsJoin').addEventListener('click', exportLogs);
 el('disconnect').addEventListener('click', () => {
   signal('close', '');
@@ -1163,6 +1165,7 @@ el('disconnect').addEventListener('click', () => {
 });
 for (const id of ['sound', 'soundBar'])
   el(id).addEventListener('click', () => {
+    soundOnTap = false;
     el('video').muted = !el('video').muted;
     soundLabel();
     refreshMenu();
