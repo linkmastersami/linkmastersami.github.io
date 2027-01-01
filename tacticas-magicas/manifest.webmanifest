@@ -1,0 +1,20 @@
+{
+  "id": "./",
+  "name": "Tácticas Mágicas",
+  "short_name": "Tácticas",
+  "description": "Juego de estrategia por turnos con magos, dragones y criaturas. De 2 a 4 jugadores. Link Master Games.",
+  "lang": "es-MX",
+  "start_url": "./?app",
+  "scope": "./",
+  "display": "fullscreen",
+  "display_override": ["fullscreen", "standalone"],
+  "orientation": "landscape",
+  "background_color": "#1d1430",
+  "theme_color": "#1d1430",
+  "categories": ["games"],
+  "icons": [
+    {"src": "icono-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icono-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"},
+    {"src": "icono-borde-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable"}
+  ]
+}
