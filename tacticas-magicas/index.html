@@ -110,7 +110,7 @@ body:has(#prev:not([hidden])) #ficha,body:has(#menu.inv:not([hidden])) #ficha,bo
  arma.py pone TMV y escribe public/version.json. Al abrir (y al volver al inicio) se compara: si en la dirección hay una
  versión más nueva, se descarga con su avance en pantalla y la página se abre de nuevo. Nunca durante una partida o una sala.
  sw.js abre el juego guardado en el aparato: por eso también abre sin internet. */
-window.TMV={"v":"1.3","n":1798788388};
+window.TMV={"v":"1.4","n":1798789687};
 window.VERS=(()=>{ const q=i=>document.getElementById(i),WEB=/^http/.test(location.protocol),CAJA='tacticas-magicas',BASE=WEB?new URL('./',location.href).href.split('?')[0]:'',MARCA=n=>'"n":'+n+'}';
   const ses=(k,v)=>{ try{ if(v===undefined) return sessionStorage.getItem(k); sessionStorage.setItem(k,v); }catch(e){} return null; };
   const SW=WEB&&'serviceWorker' in navigator&&window.caches&&isSecureContext&&(!/^(localhost|127\.)/.test(location.hostname)||/[?&]sw\b/.test(location.search));
@@ -133,7 +133,7 @@ window.VERS=(()=>{ const q=i=>document.getElementById(i),WEB=/^http/.test(locati
   addEventListener('appinstalled',()=>{ ofer=null; q('bInst').hidden=true; q('pVer').textContent='¡Instalado! Ábrelo desde su ícono'; });
   async function instala(){ son('elige'); if(ofer){ const o=ofer; ofer=null; try{ await o.prompt(); const r=await o.userChoice; if(r.outcome!=='accepted') boton(); return; }catch(e){} /* no dejó: explica cómo hacerlo a mano */ } const A=navigator.userAgent,ip=/iPhone|iPad|iPod/.test(A)||(/Mac/.test(A)&&navigator.maxTouchPoints>1),den=/; wv\)|FBAN|FBAV|Instagram|musical_ly|Bytedance|TikTok/i.test(A);
     const x=den?'Estás dentro de otra app y desde aquí no se puede. Abre este mismo link en '+(ip?'Safari':'Chrome')+' y toca otra vez Instalar.':ip?'En Safari, toca el botón Compartir y luego «Agregar a inicio». El juego queda con su ícono, como una app.':'Abre el menú de Chrome (los tres puntos de arriba) y toca «Instalar app» o «Agregar a la pantalla principal». Si ya lo instalaste, búscalo entre tus apps.'; pregunta('Instalar el juego',x,'Entendido',()=>{}); q('dN').hidden=true; }
-  function listo(){ const ya=ses('tm.ya')===String(TMV.n); if(ya) ses('tm.ya',''); q('pVer').textContent='Versión '+TMV.v+(ya?' · Recién actualizado':''); q('bInst').onclick=instala; boton(); const u=new URL(location.href); if(WEB&&u.searchParams.has('v')){ u.searchParams.delete('v'); history.replaceState(null,'',u.href.replace(/([?&](?:app|sw|pc|prueba))=(?=&|$)/g,'$1')); }
+  function listo(){ const ya=ses('tm.ya')===String(TMV.n); if(ya) ses('tm.ya',''); q('pVer').textContent='Versión '+TMV.v+(ya?' · Recién actualizado':''); q('bInst').onclick=instala; boton(); if(app&&movil) document.addEventListener('click',()=>{ if(!fsEl()) completa(); },{once:true}); /* instalado: abre normal (en el Xiaomi de Samuel, abrir ya en pantalla completa y horizontal salía en negro) y se pone completo al primer toque */ const u=new URL(location.href); if(WEB&&u.searchParams.has('v')){ u.searchParams.delete('v'); history.replaceState(null,'',u.href.replace(/([?&](?:app|sw|pc|prueba))=(?=&|$)/g,'$1')); }
     document.addEventListener('visibilitychange',()=>{ if(!document.hidden) setTimeout(revisa,400); }); setInterval(revisa,300000);
     if(SW) setTimeout(async()=>{ try{ await navigator.serviceWorker.register('sw.js'); const h=await (await caches.open(CAJA)).match(BASE); if(h&&+h.headers.get('x-n')>=TMV.n) return; let r=await fetch(location.href,{cache:'force-cache'}),b=await r.blob(); if(!(await b.text()).includes(MARCA(TMV.n))){ r=await fetch(BASE+'?v='+TMV.n); b=await r.blob(); if(!(await b.text()).includes(MARCA(TMV.n))) return; } await guarda(b,TMV.n); }catch(e){} },2500); }
   return {lista,listo,revisa}; })();
@@ -2012,7 +2012,7 @@ class Linea{
     if(!p.h) return; if(p.a&&p.a!==this.pid){ if(p.n) this.cuenta(p); return; } this.visto=Date.now(); this.pon(false);
     if(p.fin){ this.viva&&this.recibe({t:'no',que:p.fin}); return; } if(p.fuera){ this.visto=1; return; } if(p.otra===this.ses) return this.pide({t:'entra',nom:this.nom});
     if(p.ok!==undefined){ while(this.cola.length&&this.cola[0].n<=p.ok) this.cola.shift(); if(this.cola.length) this.empuja(1); return; }
-    if(p.n){ this.cuenta(p); this.recibe(p.m); } else if(p.v!==undefined) this.cuenta(p); }
+    if(p.n){ this.cuenta(p); if(p.a&&p.m&&p.m.t==='yo') this.den=1; if(p.a||this.den) this.recibe(p.m); /* lo que va para todos no se atiende hasta estar dentro: si no, veía la sala como si fuera suya */ } else if(p.v!==undefined) this.cuenta(p); }
   /* si se perdió algo en el camino, pide la partida completa otra vez */
   cuenta(p){ const n=p.n||p.v; if(this.hs!==p.h){ const era=this.hs; this.hs=p.h; this.nh=n; if(era) this.pide({t:'entra',nom:this.nom}); return; } const falta=p.n?n>this.nh+1:n>this.nh; this.nh=Math.max(this.nh,n); if(falta&&!this.cola.some(c=>c.m.t==='foto'||c.m.t==='entra')) this.pide({t:'foto'}); }
   pon(v){ if(this.esp!==v){ this.esp=v; this.espera(v); } }
